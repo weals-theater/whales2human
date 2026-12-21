@@ -193,6 +193,70 @@ def permute(bs, key):
         )
 
 
+def support(rows, data, best, tags):
+    """Split each REC on all onset gaps before counting local support."""
+    retained = [a for a in data if a.tag in tags]
+    by_rec = group(retained, "rec")
+    print("represented REC", len(by_rec))
+    for label, g in by_rec.items():
+        states = group(g, "state")
+        if len(states) < 2:
+            continue
+        print("mixed label", label, "calls", diff(g, True), "anchors", diff(g))
+        counts(g, "mixed")
+        distance, i, j = min(
+            (abs(d.time - l.time), d.members[0], l.members[0])
+            for d in states["D"]
+            for l in states["L"]
+        )
+        print("closest D L anchor rows and gap", i, j, distance)
+    for gap in (30, 60, 120):
+        stretch = {}
+        previous = None
+        key = 0
+        for r in sorted(rows, key=lambda x: (x["rec"], x["t"], x["row"])):
+            if (
+                not previous
+                or r["rec"] != previous["rec"]
+                or r["t"] - previous["t"] > gap
+            ):
+                key += 1
+            stretch[r["row"]] = key
+            previous = r
+        kept = defaultdict(list)
+        lost = 0
+        for i, (w, _) in best.items():
+            if w["tag"] not in tags:
+                continue
+            if stretch[i] == stretch[w["row"]]:
+                kept[w["row"]].append(i)
+            else:
+                lost += 1
+        parts = defaultdict(list)
+        for a in retained:
+            i = a.members[0]
+            if kept[i]:
+                total = sum(h.regular(best[line][1]) for line in kept[i])
+                parts[stretch[i]].append(
+                    Block(a.tag, a.rec, a.state, a.time, [i], total, len(kept[i]))
+                )
+        mixed = [g for g in parts.values() if len(group(g, "state")) == 2]
+        print(
+            "gap screen",
+            gap,
+            "excluded",
+            lost,
+            "represented",
+            len(parts),
+            "mixed",
+            len(mixed),
+        )
+        counts([a for g in parts.values() for a in g], "after gap")
+        for g in mixed:
+            print("mixed stretch beginning at anchor", g[0].members[0])
+            counts(g, "local")
+
+
 def main(root, details):
     rows, traces = h.pr.read(root), h.sensors(root)
     for scoped in (False, True):
@@ -221,6 +285,7 @@ def main(root, details):
             )
             < 5e-7
         )
+        support(rows, data, best, tags)
         for gap in (None, 60, 30, 120):
             print("gap", gap)
             blocks = data if gap is None else runs(data, gap)

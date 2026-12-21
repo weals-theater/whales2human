@@ -7,7 +7,7 @@ T-539 · @weals-theater with OpenAI Codex · 21 December 2026
 This is a fork-only review calculation. No change to the approved
 #541 branch or to @AnvarBakiyev's #539. **Retrospective.** We know
 the H8 effect, the earlier sign checks, the three changed contexts and
-the [paired support check](https://github.com/DenisSergeevitch/whales2human/pull/539#issuecomment-7912105111).
+the [paired support check](https://github.com/DenisSergeevitch/whales2human/pull/539#pullrequestreview-6440224332).
 The owner may use this check in a revision. Repeated companion rows
 can inherit the same state. Does a positive within-tag difference
 persist when the unit of replication is the wearer anchor or a run of
