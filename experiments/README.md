@@ -4253,8 +4253,19 @@ Without `--later` only the development dates are scored. Expect
 37/130 next B marks (17/66 after relative lengthening vs 20/64),
 then 11/30 (5/15 vs 6/15). The directional rule has zero gain on
 both. There are four `inside` starts, all before the unchanged
-ending deadline. S19A has 115 and 28 shared histories, plus two
-trials on the separate date. No manual decisions.
+ending deadline. With `--details` the three `inside counts` are 0, 0,
+0 of 4 on development and 0, 0, 0 of 0 on later dates. The last
+margin subtracts 100 ms from the margin above 110% of the expected
+gap. The nearest start still misses that threshold by 182.57 ms.
+S19A has 115 and 28 shared histories, plus two trials on the
+separate date. No manual decisions.
+
+After [computational review](https://github.com/DenisSergeevitch/whales2human/pull/512#pullrequestreview-6437388289),
+the replay shows the shape comparison before the post hoc Y-only
+benchmarks. A missing, nonnumeric, nonfinite or nonpositive interval
+leaves the shape unusable. The end then uses the supplied Duration.
+Neither pinned file has a nonnumeric interval in the requested
+fields. All earlier scores and selected rows are unchanged.
 
 With `--details`, each `case` lists date, CSV lines B X Y Z
 (header = 1), B-next indicator, log closing-ratio change, history,

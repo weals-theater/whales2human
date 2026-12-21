@@ -4,7 +4,7 @@ import csv
 import sys
 from collections import Counter, defaultdict
 from dataclasses import dataclass, replace
-from decimal import Decimal as D
+from decimal import Decimal as D, InvalidOperation
 from hashlib import sha256
 from math import log
 from pathlib import Path
@@ -38,6 +38,17 @@ class Call:
         return g * (len(self.gaps) - 1) / (self.duration - g)
 
 
+def intervals(r, n):
+    """Missing or invalid intervals preclude a shape, not a Duration-based end."""
+    if n > 41:
+        return ()
+    try:
+        gaps = tuple(D(r.get(f'ICI{i}') or '') for i in range(1, n))
+    except InvalidOperation:
+        return ()
+    return gaps if all(g.is_finite() and g > 0 for g in gaps) else ()
+
+
 def load(root, alt=False):
     if alt:
         path = root / 'S19A/roles.csv'
@@ -49,10 +60,9 @@ def load(root, alt=False):
     with path.open(newline='') as f:
         for row, r in enumerate(csv.DictReader(f), 2):
             n = int(r['nClicks'])
-            gaps = tuple(D(r[f'ICI{i}']) for i in range(1, n)) if n <= 41 else ()
-            valid = gaps and min(gaps) > 0
-            yield Call(row, r['REC'], r['Whale'], D(r['TsTo']), gaps if valid else (),
-                       sum(gaps) if valid else D(r['Duration']), n)
+            gaps = intervals(r, n)
+            yield Call(row, r['REC'], r['Whale'], D(r['TsTo']), gaps,
+                       sum(gaps) if gaps else D(r['Duration']), n)
 
 
 @dataclass(frozen=True)
@@ -95,6 +105,7 @@ def select(calls, dates, offset=False, details=False):
             recs[c.rec].append(c)
     cases, losses, early = [], Counter(), Counter()
     timeline = defaultdict(lambda: [0]*5)
+    inside = Counter()
     for rec, seq in sorted(recs.items()):
         day = dates[rec[2:6]]
         seq.sort(key=lambda c: (c.t, c.row))
@@ -142,12 +153,19 @@ def select(calls, dates, offset=False, details=False):
                     early['by landmark'] += 1
                     early['by final'] += int(z.t <= y.end)
                     early['by penultimate'] += int(z.t <= y.end-y.gaps[-1])
-                    if details and phase == 2:
+                    if phase == 2:
                         elapsed = z.t-penult
                         expected = x.q()*(y.duration-y.gaps[-1])/(len(y.gaps)-1)
-                        print('inside', x.row, y.row, z.row, 'elapsed vs expected ms',
-                              fmt(elapsed*1000), fmt(expected*1000), 'vs +10% margin ms',
-                              fmt((elapsed-D('1.1')*expected)*1000))
+                        margin = elapsed-D('1.1')*expected
+                        inside['total'] += 1
+                        inside['unchanged'] += int(elapsed > expected)
+                        inside['stretch'] += int(margin > 0)
+                        inside['lead'] += int(margin >= LAG)
+                        if details:
+                            print('inside', x.row, y.row, z.row, 'elapsed vs expected ms',
+                                  fmt(elapsed*1000), fmt(expected*1000), 'vs +10% margin ms',
+                                  fmt(margin*1000), 'vs +10% plus 100 ms margin ms',
+                                  fmt((margin-LAG)*1000))
                     if details:
                         print('earlyB', day, b.row, x.row, y.row, z.row,
                               'ms before penultimate, last', float((penult-z.t)*1000),
@@ -160,6 +178,8 @@ def select(calls, dates, offset=False, details=False):
     print('same-role pairs', sum(losses.values())+len(cases), 'loss', dict(losses), 'earlyB', dict(early))
     if details:
         print('early100 subset, by penultimate, by last only, by decision only, after', dict(timeline))
+        print('inside counts > expected, > 110%, >= 110% plus 100 ms',
+              inside['unchanged'], inside['stretch'], inside['lead'], 'of', inside['total'])
     return cases
 
 
@@ -397,9 +417,11 @@ def main():
         for label, group in groups.items():
             print(label)
             score(group, dev_fits.get(label), args.details and label == 'primary', label == 'first')
-            if label not in ('first', 'rotate'):
-                benchmark(group, dev_fits.get(label))
         shape_check(rows, dev_fits.get('primary'))
+        for label, group in groups.items():
+            if label not in ('first', 'rotate'):
+                print('post hoc benchmark', label)
+                benchmark(group, dev_fits.get(label))
         if split == 'development':
             dev_fits = groups
     if args.later:
