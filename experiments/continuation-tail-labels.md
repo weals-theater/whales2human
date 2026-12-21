@@ -18,3 +18,16 @@ unique in both directions. Carry the preceding B's partner role within
 that REC only. Report role mergers separately. Compare returns on the
 projected 10 s window only when both mapped roles are distinct. Selection
 is retrospective and small. This cannot identify animals or hearing.
+
+## Metadata extension
+
+After the above run we located the seven S06 MAT files and S81A workbook
+already listed in the project. We inspected file schemas only. Test whether
+finite 10 Hz pressure spans each of the 528 windows and record coverage of
+the pressure vector separately. Never substitute sensor samples for audio.
+Check S81A AllCodas by exact REC plus unique onset, count and first two
+gaps (1 ms tolerance) and local roles on B and A. Search for the same
+B role in the ten seconds on that REC, using S01 t and h. Check how many
+of the 62 would meet the later-mark gate in the workbook. Inspect same-tag
+other-REC starts separately with no cross-REC continuation inference.
+This is exploratory, the original 528 windows and endpoints stay fixed.
