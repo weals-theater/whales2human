@@ -1,16 +1,18 @@
-# T01 · Does a whale signal an upcoming dive?
+# T01 · Предупреждает ли кашалот о предстоящем погружении?
 
-**Question.** When two animals are at similar stages of a surface interval, does one whale's fast five-click opening help predict the other one's departure?
+**Вопрос.** Два кита находятся у поверхности примерно одинаковое время. Если один из них быстро издаёт первые пять щелчков коды, помогает ли это предсказать, начнёт ли второй погружаться?
 
-[W02](../../discoveries/dive.md) tested the caller after it was already submerged. [F02](../failed/descent-command.md) shows why even a listener whose depth is nearly constant might already be turning. A useful next test needs observations before departure.
+В [W02](../../discoveries/dive.md) мы изучали кита, издавшего сигнал, когда он уже погрузился под воду. В [F02](../failed/descent-command.md) видно, что предполагаемый слушатель может уже наклоняться головой вниз, хотя глубина почти не меняется. Для следующей проверки нужны наблюдения до начала погружения.
 
-## Proposed test
+<a name="proposed-test"></a>
 
-- Find independently identifiable callers and listeners with synchronized clocks and movement records. Document the uncertainty in role and propagation time. Use an existing observational recording.
-- At click five, compare openings under 500 ms with slower openings. Use a listener near the surface. Choose a measurable endpoint in advance, for example the onset of a sustained descent within 60 seconds that ultimately crosses 30 m. Fix the depth, duration, recovery and coverage rules before viewing the outcome.
-- Make the first prediction from the listener's prior speed, pitch, depth, time near the surface and recent activity. Include the sender's motion and shared context where observable. Make a second prediction adding just the sound. Keep all dates and simultaneous recordings of one encounter together.
-- Compare on unseen encounters using a specified score such as mean squared error of the predicted probabilities. Shift the cue within comparable behavior periods. Check for the same change *before* the cue and exclude movements already underway.
+## Как проверить
 
-**What would change our minds?** If the acoustic model fails to improve on movement or the listener has started turning first, retain the simpler explanation. If it helps on independent encounters, show the unsuccessful cases and the strongest remaining common cause. A useful forecast would still leave intentional signaling open.
+- Найдите существующую запись наблюдений с синхронизированными часами и данными о движении обоих животных. Кто издал звук и кто мог его услышать, должно быть известно из независимого источника. Укажите, насколько надёжно определены эти роли и время распространения звука.
+- В момент пятого щелчка сравните серии, в которых первые пять щелчков уложились менее чем в 500 мс, с более медленными. Выберите предполагаемого слушателя у поверхности. Заранее определите измеримый результат. Например, в ближайшие 60 секунд кит начинает устойчиво погружаться и в итоге опускается глубже 30 м. До просмотра результатов задайте критерии глубины, длительности погружения, возврата к поверхности и полноты записи.
+- Первый прогноз постройте по предшествующим данным о слушателе. Учтите скорость, наклон тела, глубину, время у поверхности и недавнюю активность. Если возможно, учтите движения кита, издавшего сигнал, и общие для обоих условия. Для второго прогноза добавьте только сведения о звуке. Все даты и одновременные записи одной встречи оставьте в одной выборке.
+- Сравните прогнозы на новых встречах по заранее выбранной мере, например по средней квадратичной ошибке предсказанных вероятностей. Для контроля сдвигайте во времени момент сигнала в пределах отрезков со сходным поведением. Проверьте, не началось ли такое же изменение *до* сигнала. Исключите движения, уже начавшиеся к этому моменту.
 
-[Inputs and credit](../../SOURCES.md) · [Log](../../LOG.md) · [Participation rules](../../AGENTS.md)
+**Что изменит наш вывод?** Если звук не улучшит прогноз по движению или слушатель начнёт наклоняться раньше, сохраним более простое объяснение. Если звук поможет на независимых записях, покажите случаи, когда прогноз не сработал, и назовите наиболее вероятную общую причину, которую ещё нельзя исключить. Даже точный прогноз оставит открытым вопрос о том, намеренно ли кит подаёт сигнал.
+
+[Данные и их авторы](../../SOURCES.md) · [Журнал](../../LOG.md) · [Правила участия](../../AGENTS.md)

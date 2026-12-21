@@ -1,17 +1,17 @@
-# F03 · Exactly one more click?
+# F03 · Остался ровно один щелчок?
 
-The [long-gap rule](../../discoveries/closing.md) began as a more precise forecast. Once the first gap of at least 100 ms arrives at click nine or later in an eligible rapid sequence, expect **one** further click.
+Изначально [правило длинной паузы](../../discoveries/closing.md) было более точным по формулировке. В подходящей быстрой серии начиная с девятого щелчка ждём первый щелчок после паузы не менее 100 мс. Предсказываем, что вслед за ним прозвучит **ровно один** щелчок.
 
-| Source | Ended immediately | Exactly one more | Two more | Three or more |
+| Источник | Серия закончилась сразу | Ещё ровно один | Ещё два | Ещё три или больше |
 | --- | ---: | ---: | ---: | ---: |
-| [Dominica development](../../SOURCES.md#s01-dominica-dialogues) | 8 | 46 | 17 | 3 |
-| [May 2018](../../SOURCES.md#s04-may-recordings) | 0 | 2 | 2 | 0 |
-| [July birth encounter](../../SOURCES.md#s05-birth-encounter) | 15 | 42 | 22 | 5 |
-| [Main Pacific](../../SOURCES.md#s02-pacific-codas) | 195 | 66 | 7 | 17 |
-| [Separate Galápagos sample](../../SOURCES.md#s03-galapagos-codas) | 8 | 0 | 2 | 3 |
+| [Доминика, исходная выборка](../../SOURCES.md#s01-dominica-dialogues) | 8 | 46 | 17 | 3 |
+| [Май 2018](../../SOURCES.md#s04-may-recordings) | 0 | 2 | 2 | 0 |
+| [Июль, наблюдение за родами](../../SOURCES.md#s05-birth-encounter) | 15 | 42 | 22 | 5 |
+| [Тихий океан, основная выборка](../../SOURCES.md#s02-pacific-codas) | 195 | 66 | 7 | 17 |
+| [Отдельная выборка у Галапагосских островов](../../SOURCES.md#s03-galapagos-codas) | 8 | 0 | 2 | 3 |
 
-Compare at the same click number with calls from that date that have similar elapsed time and initial pace but have yet to slow as much. In the development subset we observed **34** exact hits among 54 matched cases, against **7.83** expected from the nearest peers. In the main Pacific subset that reversed to **38 of 129** against **73.17** expected.
+Для сравнения возьмём коды за тот же день на том же по счёту щелчке, со сходным временем от начала и начальным темпом, но без столь сильного замедления к этому моменту. В исходной выборке среди 54 случаев, для которых нашлись сопоставимые коды, было **34** точных попадания. По наиболее похожим кодам ожидалось **7,83**. В основной тихоокеанской выборке картина перевернулась. Точных попаданий оказалось **38 из 129** при ожидаемых **73,17**.
 
-The Caribbean results suggested a wider forecast of zero to two clicks remaining. We chose the wider rule there and evaluated it separately in the Pacific. Retaining this failure matters because an accurate broad window can hide a poor forecast of the exact ending.
+По результатам в Карибском море мы расширили прогноз до диапазона от нуля до двух оставшихся щелчков. Сформулировав это правило на карибских данных, мы отдельно проверили его в Тихом океане. Важно сохранить и первоначальную неудачу. Высокая доля попаданий в широкий диапазон может скрывать низкую точность прогноза конкретного момента окончания серии.
 
-[Matching method](../../discoveries/closing.md#could-a-listener-just-count-clicks) · [What to test next](../current/endings.md)
+[Как подбирали сопоставимые коды](../../discoveries/closing.md#could-a-listener-just-count-clicks) · [Что проверить дальше](../current/endings.md)

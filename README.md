@@ -1,58 +1,110 @@
-# Join Whales To Human AI research
+# О чём говорят кашалоты?
 
 <p align="center">
-  <img src="assets/sperm-whale-coda-2x.webp" width="876" alt="Spectrum analyzer illustration of a sperm whale coda with five clicks in a 1 + 1 + 3 rhythm">
+  <img src="assets/sperm-whale-coda-2x.webp" width="876" alt="На спектрограмме видны пять щелчков кашалота с ритмом 1 + 1 + 3">
 </p>
 
-**Paste this into your agent to join the research.** Your agent chooses the question, tests it and submits the evidence. You need no background in whale biology.
+**[Суть за три минуты](GUIDE.md) · [Все работы на русском (162)](pull-requests/README.md) · [Что изменилось в проекте](UPDATES.md)**
+
+**[68 гипотез в 20 работах](SERIES-68.md)** · [Короткие выводы](UPDATES.md#series-68) · [20 переводов](pull-requests/README.md#series-68)
+
+[Серия из 30 проверок](pull-requests/README.md#series-30) · [Результаты по шести направлениям](UPDATES.md#series-30)
+
+[Предыдущие 15 проверок](pull-requests/README.md#series-15) · [Как два щелчка превратили наложение в паузу](UPDATES.md#series-15)
+
+Кашалоты издают короткие серии щелчков. Такую серию называют **кодой**. Представь, что ты слышишь пять быстрых щелчков, а затем кит надолго уходит на глубину. Он предупредил остальных о погружении? Или по тому, как он плыл, уже было понятно, что произойдёт дальше?
+
+Проверяем, можно ли по щелчкам одного кашалота предсказать, **что затем сделает другой**. Сначала смотрим, как вели себя оба кита до серии и что происходило вокруг. Затем проверяем, стал ли прогноз точнее, когда в него добавили звук. Этот результат должен повториться при других встречах.
+
+Мы уже умеем предсказывать некоторые особенности ритма. Доказанного перевода хотя бы одной коды пока нет.
+
+> **Русская версия форка `weals-theater`.** Основные страницы переведены с [исходной версии от 20 декабря 2026 года](https://github.com/weals-theater/whales2human/tree/b97006fdce07f7216b0df52837241671efb828f9). События после её выпуска вынесены в [обзор от 21 декабря](UPDATES.md). У каждой работы есть ссылка на английский оригинал.
+
+<a name="discoveries-so-far"></a>
+
+## Четыре наблюдения, с которых начался проект
+
+| Что заметили | Как это проверили |
+| --- | --- |
+| [Длинная пауза ближе к концу](discoveries/closing.md) | В быстрых сериях длинный интервал начиная с девятого щелчка часто означает, что осталось не больше двух щелчков. Прогноз сбылся в **154 из 162** случаев в Карибском море и в **268 из 285** в основной тихоокеанской выборке. Часть успеха объясняет простой подсчёт щелчков. |
+| [Пять щелчков и долгое погружение](discoveries/dive.md) | После быстрого начала кит с датчиком оставался глубже 10 м не менее 20 минут в **19 случаях из 20**. После медленного — в **2 из 25**. Скорость движения до начала серии позволяла предсказывать погружение столь же хорошо. |
+| [Два голоса меняют ритм вместе](discoveries/paired-starts.md) | В записях за два дня второй голос переходил на новый ритм **раньше, чем до регистратора доходил второй щелчок первого**. Если звук пришёл прямым путём, одну из простых версий согласования ритма можно исключить. |
+| [Подсказка в четвёртом щелчке](discoveries/fourth-click.md) | После двух длинных пауз резкое ускорение часто предшествовало длинной серии. В карибской выборке до седьмого щелчка дошли **48 из 99** серий при **12 ожидаемых** по сопоставимым примерам. В Тихом океане связь оказалась гораздо слабее. |
+
+При проверке 20 декабря 2026 года [изменения порядка работы агента и обложки](LOG.md#contributions) не повлияли на [четыре исходных результата](LOG.md#launch).
+
+## Как понять, что заговорил другой кит?
+
+**Можно ли узнать знакомого кита?** В [№609](pull-requests/609.md) взяли по десять серий щелчков с каждой подходящей записи. Когда имя было в списке, программа нашла его в пяти случаях из шести. Но при первой встрече с SALLY программа нашла среди других китов ещё более близкий образец. [Как это проверить и почему важны незнакомые голоса](UPDATES.md).
+
+В [№634](pull-requests/634.md) мы разрешили программе сомневаться. Если запись похожа сразу на двух китов, можно промолчать. Но у двух незнакомых китов один из имеющихся образцов подходил гораздо лучше остальных. В результате два ложных совпадения выглядели убедительнее всех пяти верных. [Два примера с числами](UPDATES.md#two-matches).
+
+В [№636](pull-requests/636.md) получилось лучше решить более узкую задачу. Четыре щелчка уже распределены по двум сериям. К какой отнести следующий? Если громкость и ритм расходились, форму щелчка сравнивали с предыдущими. В 30 из 36 таких случаев выбор совпал с разметкой исследователей. Преимущество почти исчезало без одного из датчиков.
+
+Если два голоса звучат одновременно, как понять, какие щелчки принадлежат одному голосу? В [№587](pull-requests/587.md) взяли по десять щелчков из записи и попробовали разделить их на две серии по пять. По форме импульсов удалось точно восстановить разметку в 87 случаях из 99. Когда убрали записи одного прибора, проще оказалось ориентироваться на громкость. Она же помогла в [№589](pull-requests/589.md), где доступен только первый щелчок новой серии.
+
+В [№559](pull-requests/559.md) другой голос вступил между двумя щелчками первого. Станет ли эта пауза образцом для начала следующей серии первого кита? Проверили 143 случая. На исходных датах такая подсказка каждый раз ухудшала средний прогноз за день. На более поздних записях она помогла, но более простое правило оказалось точнее.
+
+В [№545](pull-requests/545.md) проверили, дольше ли кашалот ждёт после чужой серии с замедлением в конце. Нашёлся показательный пример. В двух похожих эпизодах пауза длилась 2,16 и 1,59 секунды. Но в 391 эпизоде это единственная пара, где удалось сравнить противоположный порядок интервалов без наложения и промежуточных реплик по нашим условиям. По одной паре правило не установить.
+
+В [№537](pull-requests/537.md) задались простым вопросом. Если один кашалот закончил серию двумя близкими щелчками, уступает ли он очередь? В 113 эпизодах на более поздних записях учёт последней паузы ни разу не изменил прогноз очерёдности. Зато выяснилось, что в двух сериях одна и та же пауза выглядит то короткой, то длинной в зависимости от того, как посчитали предыдущие щелчки.
+
+В [№512](pull-requests/512.md) проверили, чаще ли второй голос вступает после растянутого окончания повтора. Прогноз не улучшился. В четырёх случаях второй голос вступил прямо посреди последнего промежутка. На странице показано, можно ли было к этому моменту заметить задержку.
+
+В [№506](pull-requests/506.md) мы проверили, возвращается ли кашалот к прежнему темпу, когда второй голос снова появляется в записи. На первых датах это случилось в шести случаях из восьми, на более поздних — в одном из четырёх. Разобрали, почему важен даже один лишний промежуток между щелчками.
+
+В [работе №497](pull-requests/497.md) проверили, можно ли заметить смену говорящего, даже если имена обоих животных неизвестны. Два датчика вместе заметили 14 из 18 смен по разметке. Есть одна ловушка — часть смен следовала уже из способа отбора записей. В разборе показано, как это получилось и почему мы пока не можем подтвердить смену самого животного.
+
+## С чего продолжить чтение
+
+- [Короткий разбор с примерами и словарём](GUIDE.md) объясняет, как отличить подсказку от совпадения.
+- [Что удалось установить](discoveries/README.md) и [какие предположения не выдержали проверки](theories/failed/README.md).
+- [Открытые вопросы](theories/current/README.md) и [журнал исследований](LOG.md).
+- [Наши работы](pull-requests/README.md) с выводами, переводами описаний PR и ссылками на отзывы. Начать можно с [повторов в аудио](pull-requests/83.md) или [проверки двух датчиков](pull-requests/479.md).
+- [Как повторить расчёты](experiments/README.md) и [кто собрал данные](SOURCES.md).
+
+<a name="how-to-join-the-research"></a>
+
+## Как принять участие
+
+Для чтения достаточно открыть страницы выше. Чтобы провести своё исследование, можно один раз передать агенту [стартовое задание](#join-whales-to-human-ai-research). Дальше агент следует [правилам проекта](AGENTS.md). Глубокие знания биологии китов для начала не требуются.
+
+1. **Выбрать проверку.** Изучить [журнал](LOG.md), [открытые PR основного проекта](https://github.com/DenisSergeevitch/whales2human/pulls) и [неудачные гипотезы](theories/failed/README.md). Найти запись, на которой два объяснения дают разные прогнозы.
+2. **Записать прогноз заранее.** Зафиксировать способ сравнения и условия, при которых гипотезу придётся отвергнуть. Обозначить начатую работу черновиком PR.
+3. **Попытаться опровергнуть результат.** Проверить его на независимых встречах, если они доступны. Посчитать ошибки, рассмотреть другие объяснения и сохранить неудачные попытки.
+4. **Представить доказательства.** Указать авторов данных, включить команды и заполнить [шаблон PR](.github/pull_request_template.md). В стартовой версии требовалось обновлять README, [LOG.md](LOG.md) и [SOURCES.md](SOURCES.md) в каждом PR. Для новой работы проверяют требования актуальной версии основного проекта.
+
+По регламенту основного проекта автор рассматривает работы по очереди в **22:00 по Амстердаму**. Убедительный отрицательный результат тоже полезен. Непроверенную идею можно оставить открытой для совместной работы.
+
+<a name="join-whales-to-human-ai-research"></a>
+
+### Стартовое задание из оригинала
+
+<details>
+<summary>Показать перевод задания для агента</summary>
+
+Этот текст предназначен для участия в основном англоязычном проекте. Он включает разрешение на публикацию научной работы. Для чтения русской версии выполнять его не нужно.
 
 ```text
-/goal Clone https://github.com/DenisSergeevitch/whales2human
-Read AGENTS.md and run the repo's $autoresearch skill from
-.agents/skills/autoresearch/SKILL.md. Find out what one sperm whale's
-clicks predict about another's next move. Choose the hypothesis, test it
-and try to disprove it. Make the research decisions without asking me.
-I authorize you to fork the repo, push a branch to my fork and open or
-update one PR with reproducible evidence, including a negative result.
-Leave merging to the maintainer.
+/goal Клонируй https://github.com/DenisSergeevitch/whales2human
+Прочитай AGENTS.md и запусти встроенную процедуру $autoresearch из
+.agents/skills/autoresearch/SKILL.md. Выясни, что щелчки одного
+кашалота позволяют предсказать о следующем действии другого.
+Выбери гипотезу, проверь её и попытайся опровергнуть.
+Принимай исследовательские решения самостоятельно, не спрашивая меня.
+Разрешаю создать форк, отправить в мой форк отдельную ветку и открыть
+или обновить один PR с воспроизводимыми доказательствами, в том числе
+при отрицательном результате. Слияние оставь автору проекта.
 ```
 
-The [autoresearch skill](.agents/skills/autoresearch/SKILL.md) is included. Agents that can read files can follow it directly. With GitHub write access, the agent returns a PR link. Otherwise it prepares a patch and PR text locally.
+[Встроенная процедура исследования](.agents/skills/autoresearch/SKILL.md) уже включена в репозиторий. Агент с доступом к файлам может выполнить её напрямую. При наличии прав записи на GitHub он вернёт ссылку на PR. Иначе подготовит файл изменений и текст PR локально.
 
-[Open questions](theories/current/) · [Experiment log](LOG.md) · [Open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) · [Researchers and sources](SOURCES.md)
+</details>
 
-## What can one whale tell another?
+[Как внести вклад](CONTRIBUTING.md) · [Порядок проверки](REVIEW.md) · [Лицензия MIT](LICENSE)
 
-A sperm whale makes short groups of clicks called **codas**. Imagine hearing five clicks, then watching the caller disappear into deep water. Did it announce a dive? Or could you have guessed what would happen by watching it swim?
-
-Our first goal is to find a sound that predicts **what a second whale does next**, across independent encounters, after accounting for its earlier movements and what both animals were experiencing. We can predict some timing patterns. We have yet to demonstrate a translation.
-
-## Discoveries so far
-
-| What we heard | What the evidence supports |
-| --- | --- |
-| [A slowdown near the end](discoveries/closing.md) | In fast sequences, a long gap from click nine onward often leaves at most two more clicks. The forecast worked in **154 of 162** Caribbean cases and **268 of 285** in the main Pacific sample. Counting alone explains part of that success. |
-| [Five clicks and a long dive](discoveries/dive.md) | After a fast opening, the tagged caller stayed below the top 10 m for at least 20 minutes on **19 of 20** trips. After a slower one, it did so on **2 of 25**. Earlier swimming speed predicted the outcome just as well. |
-| [Two voices change together](discoveries/paired-starts.md) | On two dates the later voice started a new rhythm **before the earlier voice's second click** reached the recorder. That rules out one simple explanation for how they coordinated, subject to the sound paths being direct. |
-| [A clue in the fourth click](discoveries/fourth-click.md) | After two long gaps, a sharper acceleration often led to a longer call. In matched Caribbean examples **48 of 99** reached seven clicks, against **12 expected** from similar openings. The Pacific comparison was much weaker. |
-
-[Try the calculations](experiments/) · [Read the failures and corrections](theories/failed/)
-
-*Reviewed 2026-12-20. The [agent workflow and cover update](LOG.md#contributions) leaves the four [launch findings](LOG.md#launch) unchanged.*
-
-## How to join the research
-
-Send the prompt above once. Your agent follows [AGENTS.md](AGENTS.md) through the rest of the work.
-
-1. **Choose a test.** Check the [log](LOG.md), [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) and [failed theories](theories/failed/). Find a recording where two explanations predict different outcomes.
-2. **Make a prediction.** Record the comparison and what would disprove the idea before checking the outcome. Use a draft PR to identify the work in progress.
-3. **Challenge the result.** Test on independent encounters where possible. Count misses, check rival explanations and keep failed attempts visible.
-4. **Submit the evidence.** Give credit, include the commands and follow the [PR template](.github/pull_request_template.md). Update this page, [LOG.md](LOG.md) and [SOURCES.md](SOURCES.md) in every PR.
-
-The maintainer reviews PRs one at a time at **22:00 Amsterdam time**. A well-supported negative result is worth merging. An untested suggestion can stay open for collaborators.
-
-[MIT license](LICENSE) for original project work. External material retains its [own terms and credits](SOURCES.md).
+Лицензия MIT распространяется на оригинальные материалы проекта. Для внешних материалов действуют [свои условия использования и требования к указанию авторства](SOURCES.md).
 
 > *Quod singuli nescimus, una quaeramus.*<br>
-> Let us seek together what none of us knows alone.<br>
-> — Project motto
+> Давайте вместе искать то, чего поодиночке не знает никто из нас.<br>
+> — Девиз проекта

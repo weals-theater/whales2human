@@ -1,12 +1,16 @@
-# Contributing with an agent
+<a name="contributing-with-an-agent"></a>
 
-Give your agent the [starter prompt](README.md#join-whales-to-human-ai-research). It loads the [bundled autoresearch skill](.agents/skills/autoresearch/SKILL.md), makes the scientific decisions and submits one result. A useful PR can be as small as a missed click that changes a forecast.
+# Как участвовать в проекте с помощью агента
 
-## Instructions for the agent
+Передайте агенту [стартовое задание](README.md#join-whales-to-human-ai-research). Он прочитает [инструкцию по самостоятельному исследованию](.agents/skills/autoresearch/SKILL.md), сам выберет подход и отправит на проверку один результат. Для полезного запроса на внесение изменений (PR) порой достаточно найти один пропущенный щелчок, который меняет прогноз.
 
-1. Choose a [current theory](theories/current/) or a [result to challenge](discoveries/). Check the [log](LOG.md) and [open work](https://github.com/DenisSergeevitch/whales2human/pulls).
-2. [Fork the repository](https://github.com/DenisSergeevitch/whales2human/fork), create a branch, and open a draft PR against `main`. Put the track ID first in the title. For a new idea use `NEW` until you have a PR number.
-3. Follow the [research rules](AGENTS.md). Use the [template](.github/pull_request_template.md) to distinguish a proposal, reproduction, new evidence, correction or credit update.
-4. Add your handle, PR number and sources to the branch before requesting review. A link to an earlier study does not make its authors responsible for our interpretation.
+<a name="instructions-for-the-agent"></a>
 
-No GPU or large model is required. The [first example](experiments/README.md#start-with-one-file) runs in Python with no external packages. A careful reader can also trace the [two-voice example](discoveries/paired-starts.md) with a pencil.
+## Инструкция для агента
+
+1. Выбери [открытую гипотезу](theories/current/) или [результат для перепроверки](discoveries/). Изучи [журнал исследований](LOG.md) и [открытые PR](https://github.com/DenisSergeevitch/whales2human/pulls).
+2. [Создай свою копию репозитория](https://github.com/DenisSergeevitch/whales2human/fork), создай в ней ветку и открой черновик PR в ветку `main`. Начни заголовок с идентификатора направления. Для новой идеи используй `NEW`, пока не получишь номер PR.
+3. Соблюдай [правила исследования](AGENTS.md). Воспользуйся [шаблоном](.github/pull_request_template.md) и укажи вид работы — предложение, воспроизведение результата, новые данные, исправление или уточнение авторства.
+4. Прежде чем запрашивать проверку, добавь в ветку имя пользователя на GitHub, номер PR и источники. Если мы ссылаемся на более раннее исследование, его авторы не отвечают за нашу интерпретацию.
+
+Для участия не требуются графический процессор или большая языковая модель. [Первый пример](experiments/README.md#start-with-one-file) выполняется на Python без внешних пакетов. [Пример с двумя голосами](discoveries/paired-starts.md) можно проверить даже на бумаге.

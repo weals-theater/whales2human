@@ -1,15 +1,17 @@
-# T03 · Who decided that the call ended?
+# T03 · Кто решил, что серия закончилась?
 
-**Question.** Does the slowdown in [W01](../../discoveries/closing.md) predict a genuine ending, or does it partly anticipate how researchers draw a boundary around a run of clicks?
+**Вопрос.** Предсказывает ли замедление щелчков в [W01](../../discoveries/closing.md) реальный конец серии? Или правило отчасти угадывает, где исследователи проводят границу при разметке записи?
 
-This is a good first project for someone who has access to a new, independently annotated collection. The [fourth-click result](../../discoveries/fourth-click.md) is vulnerable to the same problem when two voices overlap.
+Это хорошая первая задача для тех, у кого есть доступ к новой коллекции с независимой разметкой. Когда два голоса накладываются друг на друга, та же проблема может влиять на [прогноз по четвёртому щелчку](../../discoveries/fourth-click.md).
 
-## Proposed test
+<a name="proposed-test"></a>
 
-Use the [100 ms rule](../../discoveries/closing.md#try-it-by-ear-or-by-hand) unchanged. Find a separate recording with enough sound after the supposed ending to establish whether another click belongs to the same train. Keep a second annotator blind to the rule and existing boundary. Record uncertainty, overlap and plausible echoes. If a click cannot be assigned, show the range of scores over the plausible readings.
+## Как проверить
 
-Compare with calls at the same click number, elapsed time and initial pace. Repeat the comparison leaving out sequences whose available recording length forces a success. Report eligible starts, abstentions, scored forecasts, matched cases and independent dates. A large raw fraction can be uninformative if the comparison calls also stop.
+Примените [правило 100 мс](../../discoveries/closing.md#try-it-by-ear-or-by-hand) без изменений. Найдите другую запись, которая продолжается достаточно долго после предполагаемого конца серии, чтобы можно было решить, относится ли к ней ещё один щелчок. Попросите второго специалиста разметить запись, не сообщая ему ни правила, ни уже выбранной границы. Отметьте неоднозначные случаи, наложения голосов и возможное эхо. Если принадлежность щелчка установить нельзя, покажите диапазон оценок для всех правдоподобных вариантов.
 
-**What would change our minds?** Losing the advantage over matched calls on independently marked recordings would weaken the interpretation of a biological ending cue. A consistent advantage across recording teams would strengthen the structural claim. [Exactly one click left](../failed/one-click-left.md) has already failed as a general rule.
+Подберите для сравнения серии с тем же порядковым номером щелчка, таким же временем от начала и тем же начальным темпом. Повторите сравнение, исключив случаи, в которых сама длина доступной записи гарантирует попадание. Укажите, сколько начал серий подошло по критериям, сколько раз правило не дало прогноза, сколько прогнозов удалось оценить, скольким случаям нашли пару и сколько было независимых дат. Даже высокая доля попаданий мало о чём говорит, если сопоставимые серии тоже заканчиваются в этот момент.
 
-[Inputs and credit](../../SOURCES.md) · [Log](../../LOG.md) · [Participation rules](../../AGENTS.md)
+**Что изменит наш вывод?** Если на записях с независимой разметкой преимущество перед сопоставимыми сериями исчезнет, будет меньше оснований считать замедление биологическим признаком конца серии. Если преимущество сохранится у разных групп исследователей, это укрепит вывод о закономерности в структуре коды. Более точный прогноз [«остался ровно один щелчок»](../failed/one-click-left.md) уже не выдержал проверки в качестве общего правила.
+
+[Данные и их авторы](../../SOURCES.md) · [Журнал](../../LOG.md) · [Правила участия](../../AGENTS.md)

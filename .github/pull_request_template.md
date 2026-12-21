@@ -1,28 +1,28 @@
-## One claim, suggestion or correction
+## Один вывод, предложение или исправление
 
-- Track or finding ID and parent link
-- Accountable GitHub owner and collaborators
-- Agent or model used, what it did and how the evidence was independently checked
-- Type of contribution and requested decision
-- One sentence a reader should believe after this PR
+- Код направления или результата и ссылка на исходную работу.
+- Ответственный участник на GitHub и соавторы.
+- Какой агент или модель использовались, что они сделали и как доказательства проверили независимо.
+- Вид вклада и какое решение предлагается принять.
+- Одно предложение, которое передаёт обоснованный вывод этой работы.
 
-## Evidence
+## Доказательства
 
-For an idea, link the plan and list missing evidence. For an attribution or documentation fix, link the material being corrected. Mark irrelevant items as such.
+Для идеи приложите ссылку на план и перечислите, каких доказательств не хватает. Если вы исправляете сведения об авторстве или документацию, дайте ссылку на исправляемый материал. Отметьте пункты, которые к вашей работе не относятся.
 
-- Prediction, time it becomes available and what would count against it
-- Plan commit and any changes after seeing outcomes
-- Original researchers, source IDs, dataset versions, usage terms and affected files
-- Independent encounters, date split and safeguards against duplicate recordings
-- Caller and recipient assignment, earlier behavior and strongest competing explanation
-- Observed count / opportunities, comparison, uncertainty, exclusions and counterexamples
-- Exact commands, required inputs, expected output and manual steps
-- Claim limit, including any result that failed to replicate
+- Прогноз, момент, когда его уже можно сделать, и результат, который ему противоречил бы.
+- Коммит с планом и все изменения после ознакомления с результатами.
+- Авторы исходных исследований, коды источников, версии наборов данных, условия использования и затронутые файлы.
+- Независимые встречи, распределение записей по датам и защита от повторного учёта.
+- Как определяли отправителя и получателя, их предыдущее поведение и наиболее сильное альтернативное объяснение.
+- Сколько раз наблюдалось событие и сколько было возможностей его наблюдать, с чем сравнивали результат, каковы неопределённость, исключения и контрпримеры.
+- Точные команды, необходимые данные, ожидаемый результат и ручные действия.
+- Границы применимости вывода, включая результаты, которые не удалось воспроизвести.
 
-## Before requesting review
+## Перед отправкой на проверку
 
-- [ ] I linked this PR and its owner in LOG.md and updated the open track.
-- [ ] I updated the README discovery list or explicitly recorded no change, with this PR link.
-- [ ] I updated the SOURCES.md use log and checked researcher credit, even for reused inputs.
-- [ ] I kept earlier results and linked any correction or failed theory.
-- [ ] I checked that no private, sensitive or unlicensed files are in the diff.
+- [ ] В LOG.md есть ссылка на этот PR, указан ответственный участник и обновлено направление работы.
+- [ ] Перечень открытий в README обновлён или в нём прямо отмечено отсутствие изменений со ссылкой на этот PR.
+- [ ] В SOURCES.md обновлён журнал использования данных и проверено авторство, в том числе для уже знакомых источников.
+- [ ] Предыдущие результаты сохранены, приложены ссылки на исправления и неудачные гипотезы.
+- [ ] Среди изменений нет частных, чувствительных или нелицензированных материалов.

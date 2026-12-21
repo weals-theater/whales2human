@@ -6,28 +6,32 @@ metadata:
   upstream-version: "2.2.2"
 ---
 
-# Autoresearch for whales2human
+# Самостоятельное исследование в проекте whales2human
 
-Run the [research loop](references/commands/classic.md) from the repository root. This is the project's self-contained version of [Autoresearch](../../../SOURCES.md#s12-autoresearch). Use it directly even if a global skill has the same name. The README prompt supplies the goal and submission scope. Skip the setup interview. Make the scientific decisions yourself and record them in the work.
+Запусти [исследовательский цикл](references/commands/classic.md) из корневого каталога репозитория. Это самостоятельная версия [Autoresearch](../../../SOURCES.md#s12-autoresearch), подготовленная для проекта. Используй её напрямую, даже если в системе уже есть одноимённая инструкция. В задании из README указаны цель и пределы разрешения на отправку работы. Обойдись без предварительного опроса. Самостоятельно принимай научные решения и фиксируй их в материалах исследования.
 
-## Choose a question with a decisive test
+<a name="choose-a-question-with-a-decisive-test"></a>
 
-Read [AGENTS.md](../../../AGENTS.md), the [log](../../../LOG.md), [source ledger](../../../SOURCES.md), [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) and relevant [failures](../../../theories/failed/). Check for a draft on your own branch before starting another. Resume from its last recorded decision if present.
+## Выбери вопрос, на который можно дать определённый ответ
 
-Prioritize situations where two plausible explanations predict different outcomes. Look first for a recipient whose prior behavior you can observe. Choose the most informative test the available evidence permits.
+Прочитай [AGENTS.md](../../../AGENTS.md), [журнал](../../../LOG.md), [реестр источников](../../../SOURCES.md), [открытые PR](https://github.com/DenisSergeevitch/whales2human/pulls) и относящиеся к вопросу [неудачные проверки](../../../theories/failed/). Прежде чем создавать новый черновик, проверь, есть ли уже черновик в твоей ветке. Если есть, продолжай с последнего зафиксированного решения.
 
-- **[Dive intentions](../../../theories/current/dive-intention.md)**. Can a call predict another whale's departure when the listener is still at the surface? Compare with the listener's movement before the call. The [caller benchmark](../../../discoveries/dive.md) alone cannot answer this.
-- **[Shared rhythm](../../../theories/current/shared-rhythm.md)**. Can an earlier call forecast a second animal breaking its own rhythm? Establish two sources independently of their synchrony. Freeze the forecast before the second start. Check whether the presumed cue had even arrived.
-- **[Call endings](../../../theories/current/endings.md)**. If identities are uncertain, independent boundaries can still test what a listener could predict before the final click. Check whether the annotation method creates the effect.
+Отдавай предпочтение ситуациям, в которых два правдоподобных объяснения дают разные прогнозы. В первую очередь ищи предполагаемого получателя сигнала, за поведением которого можно наблюдать ещё до сигнала. Выбери наиболее информативную проверку из тех, которые позволяют провести имеющиеся данные.
 
-A stronger new question or a counterexample is welcome. When a track lacks the necessary recordings, look for a usable independent source or switch to another discriminating test. Do not have the contributor pick a track or referee a result.
+- **[Намерение нырнуть](../../../theories/current/dive-intention.md)**. Помогает ли сигнал предсказать уход другого кита с поверхности, пока тот ещё находится у неё? Сравни с прогнозом по движению этого кита до сигнала. Одних [результатов для кита, подавшего сигнал](../../../discoveries/dive.md), для ответа недостаточно.
+- **[Общий ритм](../../../theories/current/shared-rhythm.md)**. Можно ли по более ранней серии предсказать, когда второе животное нарушит собственный ритм? Установи наличие двух источников независимо от их синхронности. Зафиксируй прогноз до начала второй серии. Проверь, успел ли вообще дойти предполагаемый сигнал.
+- **[Окончания серий](../../../theories/current/endings.md)**. Даже если неясно, кто подаёт сигнал, независимо установленные границы серий позволяют проверить, что слушатель мог предсказать до последнего щелчка. Убедись, что наблюдаемый эффект не создаёт сам способ разметки.
 
-## Run and submit
+Можно предложить более сильный новый вопрос или привести контрпример. Если для выбранного направления не хватает записей, найди подходящий независимый источник или выбери другую проверку, которая поможет различить объяснения. Не перекладывай на участника выбор направления или оценку результата.
 
-1. Follow the [bundled loop](references/commands/classic.md). Preserve the plan commit, alternatives tried, failures and independent check. Keep one coherent question per PR.
-2. With the contributor's explicit submission instruction, use their fork and a new branch. After the plan commit, open a draft against `DenisSergeevitch/whales2human:main` or update your existing draft. Follow the [title and ownership rules](../../../AGENTS.md#start-here). Use the real PR number in all records.
-3. Put the result in the relevant [finding](../../../discoveries/), [current theory](../../../theories/current/) or [failed theory](../../../theories/failed/). Include the smallest reproducible analysis and cite the original teams. Update [all three records](../../../AGENTS.md#what-must-change-in-every-merged-pr) and fill the [PR template](../../../.github/pull_request_template.md).
-4. Check the diff for private files, credentials, local paths and third-party data. Independently verify the key count or prediction. Mark a complete contribution ready for maintainer review, even if the hypothesis failed. Keep an unresolved proposal in draft and identify the missing evidence. Never merge your submission.
-5. Without GitHub write access or submission authority, finish locally on a branch. Return the patch and PR body with the exact remaining publication steps. Leave the owner or PR number unassigned if unknown. Never report a submission you cannot verify.
+<a name="run-and-submit"></a>
 
-Finish with the verdict, observed result beside the comparison, strongest limitation, next decisive test and verified PR link or local patch. Keep the report understandable to someone new to whales.
+## Проведи исследование и отправь результат
+
+1. Следуй [циклу из репозитория](references/commands/classic.md). Сохрани коммит с планом, сведения об испробованных альтернативах, неудачах и независимой проверке. Посвяти каждый PR одному целостному вопросу.
+2. Если участник прямо поручил отправить работу, используй его форк и новую ветку. После коммита с планом открой черновик PR в `DenisSergeevitch/whales2human:main` или обнови существующий черновик. Соблюдай [правила оформления заголовка и указания ответственного](../../../AGENTS.md#start-here). Во всех записях указывай настоящий номер PR.
+3. Размести результат в соответствующем разделе [открытий](../../../discoveries/), [текущих гипотез](../../../theories/current/) или [отклонённых гипотез](../../../theories/failed/). Включи минимальный анализ, достаточный для воспроизведения результата, и укажи команды исследователей, создавшие исходные материалы. Обнови [все три документа](../../../AGENTS.md#what-must-change-in-every-merged-pr) и заполни [шаблон PR](../../../.github/pull_request_template.md).
+4. Проверь, не попали ли в изменения личные файлы, учётные данные, локальные пути или сторонние данные. Независимо перепроверь ключевое число или прогноз. Законченную работу пометь как готовую к проверке сопровождающим проекта, даже если гипотеза не подтвердилась. Незавершённое предложение оставь в черновике и укажи, каких доказательств не хватает. Никогда не выполняй слияние собственного PR.
+5. Если у тебя нет доступа на запись в GitHub или разрешения на отправку, заверши работу локально в отдельной ветке. Передай патч и текст PR и точно опиши оставшиеся шаги публикации. Если ответственный или номер PR неизвестны, оставь соответствующее поле незаполненным. Не сообщай об отправке, если не можешь её подтвердить.
+
+В конце приведи вывод, наблюдаемый результат рядом с контрольным, главное ограничение, следующую решающую проверку и проверенную ссылку на PR или локальный патч. Пиши так, чтобы отчёт был понятен человеку, который только начинает знакомиться с китами.

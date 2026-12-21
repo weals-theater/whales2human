@@ -1,20 +1,22 @@
-# F04 · The dive-state test missed its target
+# F04 · Связь типа коды с фазой погружения не прошла проверку
 
-On the early Dominica dates, the type of call a tagged whale made varied strongly between descent, ascent and time near the surface. We wrote down a test before looking at six later dates. **The result on those dates failed the rule we set.**
+На ранних записях у острова Доминика тип коды, которую издавал кит с датчиком, сильно зависел от того, погружался ли он, поднимался или оставался у поверхности. Мы записали условия проверки до того, как посмотрели данные за шесть более поздних дат. **По данным за эти дни результат не прошёл проверку по заданным критериям.**
 
-| Sample | Calls / episodes | Association in bits | Shuffled episodes | Two-sided p |
+| Выборка | Коды / эпизоды | Сила связи в битах | После перемешивания эпизодов | Двустороннее значение p |
 | --- | ---: | ---: | ---: | ---: |
-| Seven development dates | 1,043 / 77 | 0.404 | 0.065 ± 0.023 | 0.0005 |
-| Six later dates | 249 / 26 | 0.201 | 0.075 ± 0.050 | 0.0265 |
+| Семь дат исходной выборки | 1 043 / 77 | 0,404 | 0,065 ± 0,023 | 0,0005 |
+| Шесть более поздних дат | 249 / 26 | 0,201 | 0,075 ± 0,050 | 0,0265 |
 
-We measured how much knowing the call type reduced uncertainty about dive state, using mutual information. The planned requirement was at least 0.10 bits above the shuffle average **and** a two-sided p below 0.01. The later excess cleared the first threshold, around 0.127 bits before rounding the displayed components. The second threshold failed. We retain both decisions.
+Мы измеряли, насколько знание типа коды уменьшает неопределённость относительно фазы погружения. Эта мера называется взаимной информацией. По плану она должна была превышать среднее после перемешивания как минимум на 0,10 бита, **и** двустороннее значение p должно было быть меньше 0,01. На более поздних датах первый порог удалось преодолеть. Разница составила около 0,127 бита, если считать до округления чисел в таблице. Второй порог преодолеть не удалось. Мы сохраняем оба результата.
 
-## What was held fixed
+<a name="what-was-held-fixed"></a>
 
-- [Sharma et al. data](../../SOURCES.md#s01-dominica-dialogues) and [Jacobs et al. tag records](../../SOURCES.md#s06-depth-and-posture). The test used the six dialogue dates from 1 April 2015 onward. Exclude both copies of a call attributed to two tag carriers under a consistent cross-tag time offset.
-- Smooth depth over five seconds. A foraging dive crosses 20 m and reaches at least 300 m. Split at the deepest point. Pool other times as surface or shallow.
-- One episode is a descent, an ascent or a surface bout with at most 60 seconds between the wearer's annotated calls. Pool types represented fewer than 20 times in each set. Reassign whole episode states within each tag 2,000 times, seed zero.
+## Что зафиксировали заранее
 
-The later sample was smaller and whales differed in the types they used while descending. The result remains compatible with a weaker relationship. It does not justify a general dive code. Changing the cutoff after seeing the six dates would defeat the test.
+- Используем [данные Шармы и соавторов](../../SOURCES.md#s01-dominica-dialogues) и [записи датчиков Джейкобс и соавторов](../../SOURCES.md#s06-depth-and-posture). В проверку вошли шесть дат диалогов начиная с 1 апреля 2015 года. Если при устойчивом смещении часов двух датчиков одну и ту же коду приписали обоим китам, исключаем обе её записи.
+- Сглаживаем глубину по пятисекундному окну. К кормовым относим погружения, при которых кит пересекает отметку 20 м и достигает глубины хотя бы 300 м. В самой глубокой точке отделяем спуск от подъёма. Остальное время относим к пребыванию у поверхности или на малой глубине.
+- Один эпизод — это спуск, подъём или пребывание у поверхности, в течение которого между размеченными кодами кита с датчиком проходит не более 60 секунд. В каждой выборке объединяем типы код, встретившиеся менее 20 раз. Для каждого датчика 2 000 раз перемешиваем метки фаз между целыми эпизодами. Начальное значение генератора случайных чисел — ноль.
 
-This page preserves an earlier one-time holdout evaluation. Its original fitting pipeline is outside this release. The [five-click forecast](../../discoveries/dive.md) uses another outcome and development data. It cannot rescue this test.
+Более поздняя выборка была меньше, а разные киты при спуске использовали разные типы код. Результат допускает более слабую связь. Его недостаточно, чтобы утверждать, что у кашалотов есть общий код погружения. Если изменить порог после просмотра этих шести дат, проверка потеряет смысл.
+
+Здесь сохранён результат однократной проверки на данных, которые заранее отложили для этой цели. В эту версию проекта не входит исходный набор программ для настройки модели. [Прогноз по пяти щелчкам](../../discoveries/dive.md) оценивает другой результат на исходной выборке. Он не может изменить итог этой проверки.

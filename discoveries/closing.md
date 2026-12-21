@@ -1,42 +1,48 @@
-# W01 · When the clicks slow down, how many are left?
+# W01 · Сколько ещё будет щелчков, если ритм замедлился?
 
-**A long gap near the end of a rapid sequence often leaves room for at most two more clicks.** We first noticed this in Caribbean annotations. We then applied the same rule to the Pacific. One Pacific sequence continued for thirteen clicks after the forecast.
+**После долгой паузы ближе к концу быстрой серии часто остаётся не больше двух щелчков.** Сначала мы заметили это в разметке карибских записей. Затем применили то же правило к тихоокеанским. В одной из тихоокеанских серий после прогноза прозвучало ещё тринадцать щелчков.
 
-## Try it by ear, or by hand
+<a name="try-it-by-ear-or-by-hand"></a>
 
-Imagine the first eight gaps, in milliseconds, are **42, 44, 41, 46, 45, 50, 67, 110**. This constructed example reaches click nine on the 110 ms gap. Make the forecast now. If the sequence ends on click nine, ten or eleven, the forecast is correct.
+## Попробуй на слух или посчитай вручную
 
-The exact [rule](../experiments/closing.py) uses the following steps.
+Представь, что первые восемь интервалов в миллисекундах равны **42, 44, 41, 46, 45, 50, 67 и 110**. В этом придуманном примере девятый щелчок раздаётся после паузы в 110 мс. Сейчас и нужно сделать прогноз. Если серия закончится на девятом, десятом или одиннадцатом щелчке, он окажется верным.
 
-1. Wait until click nine. Require each of the first eight gaps to be at least 15 ms, and the first two to be at most 230 ms.
-2. Take the median of the first six gaps. If either of the first two gaps is at least 100 ms, instead use the six immediately after the larger one. Resolve a tie in favor of the first.
-3. Keep a median from 30 through 60 ms. Starting with the gap **ending at click nine**, take the first gap of at least 100 ms. Predict zero, one or two further clicks. If it never occurs, abstain.
+Вот как работает [точное правило](../experiments/closing.py).
 
-## What happened
+1. Дождись девятого щелчка. Каждый из первых восьми интервалов должен быть не короче 15 мс, а каждый из первых двух — не длиннее 230 мс.
+2. Найди медиану первых шести интервалов. Если хотя бы один из первых двух интервалов длится 100 мс или больше, возьми для расчёта шесть интервалов, которые идут сразу после более длинного из этих двух. При равенстве выбери первый.
+3. Оставь серии с медианой от 30 до 60 мс включительно. Начиная с интервала, **который закончился девятым щелчком**, найди первый интервал длиной не менее 100 мс. В этот момент предскажи, что останется ноль, один или два щелчка. Если такой интервал не встретится, воздержись от прогноза.
 
-| Source | Eligible | No forecast | Correct / forecasts | Dates with forecasts |
+<a name="what-happened"></a>
+
+## Результаты
+
+| Источник | Подходящих серий | Без прогноза | Верных прогнозов / всего прогнозов | Дней с прогнозами |
 | --- | ---: | ---: | ---: | ---: |
-| [Dominica development](../SOURCES.md#s01-dominica-dialogues) | 115 | 41 | 71 / 74 | 5 |
-| [May 2018](../SOURCES.md#s04-may-recordings) | 12 | 8 | 4 / 4 | 2 |
-| [July 2023 birth encounter](../SOURCES.md#s05-birth-encounter) | 96 | 12 | 79 / 84 | 1 |
-| [Main Pacific collection](../SOURCES.md#s02-pacific-codas) | 354 | 69 | 268 / 285 | 47 |
-| [Separate Galápagos sample](../SOURCES.md#s03-galapagos-codas) | 18 | 5 | 10 / 13 | 6 |
+| [Доминика, выборка для разработки правила](../SOURCES.md#s01-dominica-dialogues) | 115 | 41 | 71 / 74 | 5 |
+| [Май 2018 года](../SOURCES.md#s04-may-recordings) | 12 | 8 | 4 / 4 | 2 |
+| [Запись рождения детёныша в июле 2023 года](../SOURCES.md#s05-birth-encounter) | 96 | 12 | 79 / 84 | 1 |
+| [Основная тихоокеанская коллекция](../SOURCES.md#s02-pacific-codas) | 354 | 69 | 268 / 285 | 47 |
+| [Отдельная выборка у Галапагосских островов](../SOURCES.md#s03-galapagos-codas) | 18 | 5 | 10 / 13 | 6 |
 
-The Caribbean result is **154/162 forecasts** out of 223 eligible starts. One birth encounter supplies over half the forecasts. We chose the two-click allowance after seeing Caribbean outcomes. We fixed it before transferring it to the two Pacific collections. Both archives had been used for other questions.
+В карибской выборке было 223 подходящие серии. Сбылись **154 из 162 прогнозов**. Свыше половины прогнозов приходится на одну запись рождения детёныша. Допуск в два щелчка мы выбрали, уже зная результаты по Карибскому морю. Перед проверкой на двух тихоокеанских коллекциях этот допуск зафиксировали. Оба архива уже использовались для изучения других вопросов.
 
-## Could a listener just count clicks?
+<a name="could-a-listener-just-count-clicks"></a>
 
-At the same click number, take up to three similar calls from the same date and collection. Their elapsed time must be within 100 ms and starting pace within 10 ms. They must not yet have crossed 100 ms from click nine onward. Rank them by the difference in elapsed time plus four times the pace difference. Use their fraction ending within two clicks as the expectation for each matched forecast.
+## Может, слушателю достаточно считать щелчки?
 
-| Matched subset | Ended within two | Expected from peers |
+Для каждого прогноза на том же по счёту щелчке подбираем до трёх похожих код из той же коллекции за тот же день. Время от начала серии должно отличаться не более чем на 100 мс, а начальный темп — не более чем на 10 мс. Начиная с девятого щелчка в этих кодах ещё не должно быть интервала длиной 100 мс или больше. Для каждой коды складываем разницу во времени от начала серии и учетверённую разницу в темпе. Чем меньше сумма, тем ближе совпадение. Доля подобранных код, которые закончились в пределах следующих двух щелчков, даёт ожидаемую вероятность успеха для этого прогноза.
+
+| Серии, для которых нашлось сравнение | Закончились в пределах двух щелчков | Сколько ожидалось по похожим кодам |
 | --- | ---: | ---: |
-| Dominica development | 52 / 54 | 32.67 |
-| May 2018 | 2 / 2 | 0.00 |
-| July birth encounter | 72 / 76 | 42.17 |
-| Main Pacific | 123 / 129 | 105.17 |
+| Доминика, выборка для разработки правила | 52 / 54 | 32,67 |
+| Май 2018 года | 2 / 2 | 0,00 |
+| Рождение детёныша в июле | 72 / 76 | 42,17 |
+| Основная тихоокеанская коллекция | 123 / 129 | 105,17 |
 
-The Pacific comparison shrinks to **86.3% versus 70.8%** when all 28 matched dates count equally. Nine dates favored the forecast, eighteen tied and one favored the peers. No separate Galápagos call met the matching conditions. The raw fraction includes many calls that were short enough to succeed at click nine regardless of their gaps.
+Если дать каждому из 28 дней с подобранными парами одинаковый вес, в тихоокеанской выборке преимущество сокращается до **86,3% против 70,8%**. В течение девяти дней лучший результат давало правило. Ещё в восемнадцать дней результаты совпадали, а в один день точнее оказалась оценка по похожим кодам. В отдельной галапагосской выборке ни одна кода не подошла для сравнения. В общий подсчёт вошло много настолько коротких серий, что прогноз на девятом щелчке сбылся бы при любых интервалах.
 
-We can forecast how the annotation ends. Consistent rules for cutting a recording into calls could help generate the result. A tenth of a second is a useful threshold to test. We have no evidence for a strict biological boundary or a word meaning “finished.”
+Мы умеем предсказывать, где в разметке заканчивается кода. Отчасти результат может объясняться тем, что записи делят на отдельные коды по единым правилам. Порог в десятую долю секунды стоит проверить дальше. Доказательств того, что это строгая биологическая граница или что какой-то сигнал означает «закончил», у нас нет.
 
-[Run this from original tables](../experiments/README.md#start-with-one-file) · [Why the exact prediction failed](../theories/failed/one-click-left.md) · [Test the boundary](../theories/current/endings.md)
+[Повторить расчёт по исходным таблицам](../experiments/README.md#start-with-one-file) · [Почему не удался более точный прогноз](../theories/failed/one-click-left.md) · [Проверить границу коды](../theories/current/endings.md)

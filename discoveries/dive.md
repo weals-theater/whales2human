@@ -1,33 +1,37 @@
-# W02 · Five clicks and a long dive
+# W02 · Пять щелчков и долгое погружение
 
-**The first five clicks gave a useful clue to how long the caller would stay down.** That clue might be available to another whale. We have yet to show that a listener uses it.
+**По первым пяти щелчкам удавалось предсказать, останется ли издавший их кашалот глубже 10 м ещё хотя бы на 20 минут.** Возможно, эта подсказка доступна и другому киту. Пока мы не показали, что он ею пользуется.
 
-For each of 45 excursions off Dominica, take the first eligible call assigned to the whale wearing the tag. When its fifth click arrived, the tag had to be deeper than 10 m. Start the clock there. A return means spending five continuous seconds at 10 m or shallower.
+Для каждого из 45 погружений у острова Доминика мы взяли первую подходящую коду, которую в разметке приписали киту с датчиком. В момент регистрации пятого щелчка датчик должен был быть глубже 10 м. С этого момента мы отсчитывали время до возвращения. Возвращением считали пять секунд подряд на глубине 10 м или меньше.
 
-| First to fifth click | Away at least 20 min | Back sooner | Median time to return |
+| Время от первого до пятого щелчка | Не возвращался минимум 20 минут | Вернулся раньше | Медианное время до возвращения |
 | --- | ---: | ---: | ---: |
-| Under 0.5 s | **19** | 1 | 46.1 min |
-| At least 0.5 s | **2** | 23 | 2.3 min |
+| Менее 0,5 с | **19** | 1 | 46,1 мин |
+| Не менее 0,5 с | **2** | 23 | 2,3 мин |
 
-## The five trips that matter most
+<a name="the-five-trips-that-matter-most"></a>
 
-A simple forecast gets **42 of 45** right. Exchanging fast and slow labels among excursions recorded by the same instrument gives **26.24** correct on average. The calls come from 12 instruments over seven dates. Five dates have a nonzero advantage over the exchange baseline. All five favor the sound forecast. Flipping whole date effects gives one equally favorable arrangement in 32.
+## Пять самых важных погружений
 
-A second forecast asks only whether the tag was already descending at least 0.9 m/s before the call. It gets **43 of 45** right. Both forecasts were right on 40 trips. Their five disagreements all come from two days.
+Простое правило по звуку дало **42 верных прогноза из 45**. Если перемешать метки «быстро» и «медленно» между погружениями, записанными одним и тем же прибором, в среднем получается **26,24** верного прогноза. Записи сделаны 12 приборами за семь дней. Результаты двух способов различались лишь в течение пяти дней. В каждый из них точнее оказался прогноз по звуку. Если для каждого дня целиком менять знак разницы между результатами, столь же благоприятным для прогноза по звуку окажется лишь один из 32 вариантов.
 
-| Date | Sound alone right | Movement alone right | Rows in the dialogue CSV |
+Для второго прогноза достаточно узнать, опускался ли датчик ещё до начала коды со скоростью не менее 0,9 м/с. Этот способ дал **43 верных прогноза из 45**. На 40 погружениях оба прогноза оказались верными. Все пять расхождений пришлись на два дня.
+
+| Дата | Прав только прогноз по звуку | Прав только прогноз по движению | Строки в CSV с диалогами |
 | --- | ---: | ---: | --- |
-| 2 March 2015 | 1 | 2 | 232, 514, 1197 |
-| 31 March 2015 | 1 | 1 | 2472, 2552 |
+| 2 марта 2015 года | 1 | 2 | 232, 514, 1197 |
+| 31 марта 2015 года | 1 | 1 | 2472, 2552 |
 
-These are the trips a critic should examine first. A large raw association leaves little information about whether the sound adds anything once the animal's motion is known.
+Тем, кто хочет проверить наш вывод, стоит начать с этих пяти погружений. Связь между темпом щелчков и длительностью погружения выглядит сильной. Но если мы уже знаем, как двигался кит, остаётся мало данных, по которым можно судить, добавляет ли звук полезную информацию.
 
-## How we read the tag
+<a name="how-we-read-the-tag"></a>
 
-- Use the development dates and usable tag-wearer assignments with at least five clicks. Exclude ambiguous duplicate assignments and conflicting click times. An excursion runs between sustained visits to the shallow band. Require at least 20 minutes plus five seconds of future coverage.
-- Use the trailing median of five 10 Hz pressure samples. Estimate descent speed from the change between six seconds and one second before the first click. Pressure increases with depth.
-- The [event manifest](../experiments/dive-events.csv) fixes the 45 selected calls. Row numbers include the header as row one. The [replay](../experiments/README.md#dive-forecasts) reconstructs all three decisions on these rows. It leaves the original call selection fixed.
+## Как мы обрабатывали показания датчика
 
-The half-second rule and the 20-minute horizon were specified after earlier explorations of these dates. The longest short trip had 13.43 minutes remaining and the shortest long trip 36.44 minutes. A wide range of cutoffs would separate them. There is no basis for a precise time message. Repeated tags may capture the same exchange, and a tag label can misidentify the caller.
+- Берём записи за дни, на которых разрабатывали правило. Оставляем коды минимум из пяти щелчков, которые удалось отнести к киту с датчиком. Исключаем случаи, когда одну и ту же коду приписали нескольким китам или отметки времени щелчков противоречат друг другу. Погружение длится от одного устойчивого пребывания в верхнем слое воды до следующего. После момента прогноза требуется ещё не менее 20 минут и пяти секунд записи.
+- Для каждой точки берём медиану последних пяти показаний давления с частотой измерения 10 Гц. По изменению показаний за период от шести до одной секунды перед первым щелчком оцениваем скорость погружения. Давление растёт с глубиной.
+- В [таблице событий](../experiments/dive-events.csv) зафиксированы 45 выбранных код. Строку заголовка считаем первой. [Повторный расчёт](../experiments/README.md#dive-forecasts) восстанавливает для этих строк оба прогноза и фактический исход. Исходный набор код при этом сохраняется.
 
-[Sharma et al. dialogue records](../SOURCES.md#s01-dominica-dialogues) · [Jacobs et al. sensor data](../SOURCES.md#s06-depth-and-posture) · [The posture counterexample](../theories/failed/descent-command.md) · [How to test for a listener response](../theories/current/dive-intention.md)
+Порог в полсекунды и горизонт прогноза в 20 минут мы выбрали после предварительного изучения записей за эти дни. Среди коротких погружений максимальное время до возвращения составляло 13,43 минуты, а среди длинных минимальное — 36,44 минуты. Разделить их позволили бы многие значения порога. Оснований считать, что киты сообщают точное время, нет. Разные датчики могли записать один и тот же обмен сигналами, а разметка может ошибочно указывать, кто издал щелчки.
+
+[Записи диалогов Шармы и соавторов](../SOURCES.md#s01-dominica-dialogues) · [Данные датчиков Джейкобс и соавторов](../SOURCES.md#s06-depth-and-posture) · [Контрпример с положением тела](../theories/failed/descent-command.md) · [Как проверить реакцию второго кита](../theories/current/dive-intention.md)

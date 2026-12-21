@@ -1,16 +1,18 @@
-# T02 · Can the previous rhythm predict a joint change?
+# T02 · Можно ли по прежнему ритму предсказать его одновременную смену у двух китов?
 
-**Question.** Can we predict that both animals will switch from even clicks to two long and two short gaps before hearing the second animal enter?
+**Вопрос.** Сможем ли мы ещё до вступления второго кита предсказать, что оба перейдут от равномерных щелчков к ритму с двумя длинными и двумя короткими паузами?
 
-In [W03](../../discoveries/paired-starts.md), both voices sometimes began the new pattern before the first new gap was complete. A pair could share a schedule, each continuing its own rhythm. [Rapid repetition alone](../failed/rapid-invitation.md) failed to distinguish the two explanations.
+В [W03](../../discoveries/paired-starts.md) оба голоса иногда начинали новую последовательность ещё до конца первой паузы в ней. Возможно, киты следовали общему ритму. Возможно и другое объяснение — каждый просто сохранял собственный темп. По одному лишь [быстрому повтору щелчка](../failed/rapid-invitation.md) отличить одно объяснение от другого не удалось.
 
-## Proposed test
+<a name="proposed-test"></a>
 
-1. Choose a new encounter with independent evidence for two callers. Identify tracks by direction, waveform or tags, without using the timing match you want to test.
-2. Freeze the [form definitions](../../discoveries/paired-starts.md#how-often-did-both-change) and the prediction time. Use the earlier calls and, at most, the first click of the first new call. Keep the second caller's return hidden.
-3. Forecast the next positive return from that caller's own last interval and recent trend. Compare a model that also knows the first caller's pace and pause. Specify a baseline for shared changes in activity.
-4. Score timing error and the actual joint pattern separately. Rotate whole outcomes within comparable stretches. Publish denominators, ordinary repeats, missed entries and uncertain assignments. Resolve missing clicks on the waveform without dropping mistakes.
+## Как проверить
 
-**A decisive failure** would be that the paired forecast only helps after the second voice has started, or loses to the second caller's own clock on new dates. A success must survive plausible alternative source assignments and a different encounter.
+1. Выберите новую встречу, для которой есть независимые данные о двух источниках звука. Разделите их по направлению прихода звука, форме волны или записям с датчиков. Не используйте для этого то совпадение по времени, которое собираетесь проверять.
+2. Заранее закрепите [определения ритмических рисунков](../../discoveries/paired-starts.md#how-often-did-both-change) и момент прогноза. Используйте предыдущие коды и максимум один дополнительный щелчок — первый в новой коде первого кита. Момент следующего вступления второго кита пока не смотрите.
+3. Спрогнозируйте, через какое время снова вступит второй кит. Для начала используйте его собственный последний интервал и то, как менялись интервалы в последнее время. Сравните этот прогноз с моделью, которая дополнительно учитывает темп и паузу первого кита. Задайте базовый прогноз, учитывающий общие изменения активности обоих животных.
+4. Отдельно оцените ошибку во времени вступления и то, совпал ли предсказанный общий ритмический рисунок с фактическим. Для контроля циклически сдвигайте результаты целиком в пределах сопоставимых отрезков записи. Опубликуйте общее число случаев для каждого сравнения, обычные повторы, пропущенные вступления и неоднозначные случаи определения источника. Перепроверьте пропущенные щелчки по форме волны и сохраните в отчёте ошибки.
 
-[Inputs and credit](../../SOURCES.md) · [Log](../../LOG.md) · [Participation rules](../../AGENTS.md)
+**Когда гипотезу придётся отвергнуть?** Если учёт обоих голосов поможет только после вступления второго кита или на новых датах даст менее точный прогноз, чем собственный ритм этого кита. Чтобы считать результат успешным, нужно воспроизвести его при других правдоподобных вариантах определения источников звука и на другой встрече.
+
+[Данные и их авторы](../../SOURCES.md) · [Журнал](../../LOG.md) · [Правила участия](../../AGENTS.md)
