@@ -152,8 +152,12 @@ The [original forecast and placebo](matched-reply.md) stand. This test
 concerns its descriptive denominator only. High bout density, imperfect
 source assignment and selection by later annotation remain viable.
 The [three-second IPI audit](https://github.com/DenisSergeevitch/whales2human/pull/890)
-tested another parent, role rule, horizon and statistic. No new encounter
-was used here. For a decisive next test, freeze eligibility at A's last
+tested another parent, role rule, horizon and statistic.
+The more recent [wearer analysis](https://github.com/DenisSergeevitch/whales2human/pull/959)
+uses the T-131 rhythm criterion but compares hazards 0.25–8 s after the cue
+against the wearer's own cycle on 16 dates. Here the endpoint stays fixed
+at ten seconds for each original local role. We audit the 62 exclusions.
+No new encounter was used here. For a decisive next test, freeze eligibility at A's last
 click, blind independent raters to the match and outcome, and review both
 arms on synchronized raw tags with sample logs, quality masks and
 independent source assignments. Separate early observed returns from
