@@ -36,3 +36,31 @@ have unique matches in S01 with identical click count, decimal gaps
 and Whale, adjacent on that tag in the same S01 REC. This also loses
 sw103a, which is absent from S01. Keep the primary timeline unchanged.
 Check the same reverse-time comparison and retain both outcomes.
+
+## After the independent review · compare with an irrelevant flag
+
+The [review](https://github.com/DenisSergeevitch/whales2human/pull/536#pullrequestreview-6438938855)
+reports that within-date shuffles average about −.0334 forward, with a
+rare +.083 backward result. Both observations and those estimates are
+known. This is a post hoc check of the [published score](https://github.com/weals-theater/whales2human/commit/24842550cbb34255ed5aa7a1ba8c827ec584091d).
+Keep every original gate, failure and exclusion. No new biological test.
+
+- Use the [original plan](roll-return-plan.md), cohort and features.
+  Refit the augmented ridge for the same ten held-wearer groups after
+  replacing just the binary flag, retaining date weights, local order
+  and event counts. Evaluate gain in equal-date mean squared error over
+  the unchanged baseline, forward from B and separately before A.
+- Compare 1,000 within-date permutations (NumPy default_rng(53601),
+  iteration then plan tag order, permutation of each chronological
+  flag vector) and 1,000 random circular shifts (fresh seed 53602,
+  one integers(n) per tag per iteration, right roll including zero).
+  Use the same draws for the two windows. The second control keeps
+  runs up to the wrap. Neither ensures exchangeability within a date.
+  Report null mean, sample SD and counts ≤ and ≥ observed (1e−12
+  tolerance). Expect the forward gain within the central 95% for
+  permutations. If either tail count is below 25, flag that mismatch.
+  Treat all four comparisons descriptively. No rescue of the forecast.
+- Decompose the original date losses by flag variation, without
+  refitting. Distinguish the already reported mixed-date refit.
+  Also reverse the one-step rotation, check the strict Decimal cutoff
+  and define tied starts explicitly. Verify with a separate fit.
