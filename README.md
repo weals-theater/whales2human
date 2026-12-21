@@ -4,9 +4,11 @@
   <img src="assets/sperm-whale-coda-2x.webp" width="876" alt="На спектрограмме видны пять щелчков кашалота с ритмом 1 + 1 + 3">
 </p>
 
-**[Суть за три минуты](GUIDE.md) · [Все работы на русском (142)](pull-requests/README.md) · [Что изменилось в проекте](UPDATES.md)**
+**[Суть за три минуты](GUIDE.md) · [Все работы на русском (162)](pull-requests/README.md) · [Что изменилось в проекте](UPDATES.md)**
 
-[30 новых проверок](pull-requests/README.md#series-30) · [Результаты по шести направлениям](UPDATES.md#series-30)
+**[68 гипотез в 20 работах](SERIES-68.md)** · [Короткие выводы](UPDATES.md#series-68) · [20 переводов](pull-requests/README.md#series-68)
+
+[Серия из 30 проверок](pull-requests/README.md#series-30) · [Результаты по шести направлениям](UPDATES.md#series-30)
 
 [Предыдущие 15 проверок](pull-requests/README.md#series-15) · [Как два щелчка превратили наложение в паузу](UPDATES.md#series-15)
 
