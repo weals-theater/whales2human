@@ -6,11 +6,17 @@
 · [Later checks](../../experiments/roll-return-checks.md)
 · [Replay](../../experiments/README.md#roll-and-return)
 
-**Retire this forecast.** Adding a change in pulse spacing to the
-wearer's movement history and acoustic context raised mean squared
-error from **0.980834 to 1.014274**. It helped on two of twelve dates.
-A deliberately backward comparison improved more, even though its
-sound measurements came after the movement being scored.
+**The frozen forecast failed on reused dates. We found no evidence
+that the pulse flag adds predictive information.** Mean squared error
+rose from 0.980834 to 1.014274. The gain of −.033440 is typical of a
+flag shuffled within each date (mean −.034833). Only eight of ten
+training slopes were positive. The plan required ten and positive gain.
+A relationship with earlier motion remains unexplained.
+
+[Original result](https://github.com/weals-theater/whales2human/commit/24842550cbb34255ed5aa7a1ba8c827ec584091d)
+· [Independent review](https://github.com/DenisSergeevitch/whales2human/pull/536#pullrequestreview-6438938855)
+· [Post hoc plan](https://github.com/weals-theater/whales2human/commit/0b68baffce9ba20f33cb71c9d2a0c67ed02914df).
+The original scores and decision rule stand.
 
 ## What did we try to predict?
 
@@ -30,7 +36,9 @@ tag. Require their first two between-click intervals to match within
 20 ms each. Ask if a change in the spacing of pulses **inside** clicks
 predicts more returning roll in the next four seconds. Compare median
 pulse spacings, both at least 2 ms. The flag requires a difference
-strictly over 0.05 ms in either direction. Four ties stay negative.
+strictly over 0.05 ms in either direction. Use exact decimal medians
+and subtraction. Four ties stay negative. Binary floating point can
+move lines 1615/1616 and 2183/2184 above the cutoff (82 vs 80 flags).
 The cutoff comes from the exploratory sweep in
 [#497](https://github.com/DenisSergeevitch/whales2human/pull/497).
 [#534](https://github.com/DenisSergeevitch/whales2human/pull/534)
@@ -81,11 +89,48 @@ Only eight of ten forward training folds gave a positive coefficient.
 Flipping the signs of the ten wearer totals gave gains at least as
 large as observed in 1,022 of 1,024 assignments. That is descriptive.
 Training sets overlap and shared encounters can connect wearers.
+The sign comparison uses zero as its reference. It does not measure
+what fitting an uninformative column costs.
+
+### Post hoc controls requested in review
+
+Shuffle the flag within each date and refit each held-wearer model.
+Separately rotate the whole sequence by a random amount on each date,
+including zero, preserving runs up to the wrap. Each column keeps its
+date totals. Use identical draws for both windows.
+
+| 1,000 refits per control and window | Observed gain | Mean | Sample SD | ≤ observed | ≥ observed |
+|---|---:|---:|---:|---:|---:|
+| Shuffle, after B | −.033440 | −.034833 | .014658 | 595 | 405 |
+| Rotate, after B | −.033440 | −.032953 | .014215 | 542 | 458 |
+| Shuffle, before A | +.083007 | −.001697 | .027823 | 994 | 6 |
+| Rotate, before A | +.083007 | −.002181 | .028466 | 994 | 6 |
+
+The forward loss is ordinary under both controls. The backward gain
+is unusual (upper tail with one added to numerator and denominator,
+7/1,001 in each). Its slopes are negative. Prior movement, source
+mix or orientation could affect the flag. The measurement comes too
+late to predict that earlier motion. These four post hoc comparisons
+are descriptive. Nearby pairs can share calls and neither control
+guarantees comparable conditions across a date. A separate augmented
+least-squares calculation reproduced all four counts and means.
+
+The planned one-step rotation puts the last flag first. All ten slopes
+were positive. Reversing that rotation gives −.018880 gain with zero
+positive slopes. Both gains are negative.
+
+**Three dates with a constant flag supplied 69.6% of the total loss.**
+106a had 0/3 flags, 114b had 0/4 and 100a had 1/1. Adding the flag
+can change predictions even where it never varies. The original
+score lost on ten dates out of twelve. Restricting those same fitted
+predictions to the nine mixed dates gives seven losses, two wins
+and −.013570 mean gain. Refitting without the constant dates is a
+different test below.
 
 **One small date changes the result.** On 100a, S19A lines 2916 → 2917,
 the observed value was 3.1590. The baseline predicted 2.2382. Adding
 the flag lowered it to 2.1232. That pair gets the same date weight
-as all 94 on 061b. Omitting each date and refitting gives −.063194
+as all 94 on 061b and accounts for 56.1% of the net loss. Omitting each date and refitting gives −.063194
 to +.008887. Only dropping 100a makes the gain positive. Even then,
 all nine flag coefficients are negative. Excluding 091a over
 [#453's clock concern](https://github.com/DenisSergeevitch/whales2human/pull/453)
@@ -124,7 +169,9 @@ planned near-simultaneous gap test.
 
 The [S19A](../../SOURCES.md#s19a-retagged-deployment) selection has
 2,851 rows on twelve tags. Of 2,839 neighboring pairs, exclude in
-order 12 tied starts, 126 recording changes, 1,673 credit exclusions,
+order 12 pairs touching tied starts (either start shared with any
+other row on the tag, four repeated times, eight rows),
+126 recording changes, 1,673 credit exclusions,
 12 invalid lengths or gaps, 70 starts over eight seconds apart,
 160 overlapping or touching pairs and 15 with missing pulse medians.
 Of 771 left, 475 fail the opening match, 32 the pulse floor and ten

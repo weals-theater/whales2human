@@ -179,11 +179,13 @@ def ridge(x, y, w, test):
     return w@y + ((test-center)/sd) @ fit, fit[-1]
 
 
-def score(rows, mode="forward", per_case=False):
+def score(rows, mode="forward", per_case=False, replacement=None):
     windows = [r.reverse if mode == "reverse" else r.forward for r in rows]
     x = np.array([v[0] for v in windows])
     y = np.array([v[1] for v in windows])
     flag = np.array([r.flag for r in rows], dtype=float)
+    if replacement is not None:
+        flag = replacement
     dates = np.array([r.tag for r in rows])
     wearer = np.array([r.wearer for r in rows])
     counts = Counter(dates)
@@ -301,7 +303,46 @@ def later(root, rows, s01):
         report("before-omit-"+t, [r for r in rows if r.tag != t], "reverse")
 
 
-def main(root, details, s01):
+def review(rows):
+    """Post hoc, see roll-return-checks.md. Keep every original fold and row."""
+    flag = np.array([r.flag for r in rows], dtype=float)
+    blocks = [np.flatnonzero([r.tag == t for r in rows]) for t in TAGS]
+
+    def gains(mode, values):
+        days, slopes, *_ = score(rows, mode, replacement=values)
+        return np.array([days[t][1]-days[t][2] for t in TAGS]), sum(b > 0 for b in slopes.values())
+
+    def both(values):
+        return np.array([gains(mode, values)[0].mean() for mode in ("forward", "reverse")])
+
+    primary, _ = gains("forward", flag)
+    mixed = np.array([np.ptp(flag[b]) > 0 for b in blocks])
+    print("fixed mixed dates, wins, mean", mixed.sum(), sum(primary[mixed] > 0),
+          round(primary[mixed].mean(), 9))
+    print("single-state share", round(primary[~mixed].sum()/primary.sum(), 7),
+          "100a", round(primary[TAGS.index("100a")]/primary.sum(), 7))
+    flipped = flag.copy()
+    for b in blocks:
+        flipped[b] = np.roll(flag[b], -1)
+    daily, signs = gains("forward", flipped)
+    print("opposite one-step gain", round(daily.mean(), 9), "positive folds", signs)
+
+    observed = both(flag)
+    for method, seed in (("shuffle", 53601), ("circular", 53602)):
+        rng = np.random.default_rng(seed)
+        null = np.empty((1000, 2))
+        for trial in range(len(null)):
+            values = flag.copy()
+            for b in blocks:
+                values[b] = (rng.permutation(flag[b]) if method == "shuffle"
+                             else np.roll(flag[b], rng.integers(len(b))))
+            null[trial] = both(values)
+        for name, obs, sample in zip(("forward", "before"), observed, null.T):
+            print(method, name, "observed mean sd", *np.round([obs, sample.mean(), sample.std(ddof=1)], 9),
+                  "le ge", sum(sample <= obs+1e-12), sum(sample >= obs-1e-12), "of", len(sample))
+
+
+def main(root, details, s01, controls=False):
     raw = collect(root)
     rows = [r for r in raw if r.floor]
     print("primary codas", len({i for r in rows for i in (r.a, r.b)}))
@@ -319,6 +360,8 @@ def main(root, details, s01):
 
 
     later(root, rows, s01)
+    if controls:
+        review(rows)
 
 
 if __name__ == "__main__":
@@ -326,5 +369,6 @@ if __name__ == "__main__":
     parser.add_argument("root", type=Path)
     parser.add_argument("--details", type=Path, help="new TSV for primary row errors")
     parser.add_argument("--s01", type=Path, help="optional S01 dialogue CSV for the boundary check")
+    parser.add_argument("--controls", action="store_true", help="refit the post hoc flag controls")
     args = parser.parse_args()
-    main(args.root, args.details, args.s01)
+    main(args.root, args.details, args.s01, args.controls)

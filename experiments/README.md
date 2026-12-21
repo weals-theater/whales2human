@@ -4259,3 +4259,12 @@ The new TSV gives S19A lines (header = 1), zero-based 10 Hz anchors,
 cue, observed log measure, three forecasts and per-pair gain. Negative
 values in the gain column indicate larger squared error after adding
 the flag. No raw data or per-case outcomes are distributed.
+
+For the post hoc [review controls](roll-return-checks.md) run
+`python3 -I experiments/roll_return.py "$D" --controls`. The S01 check
+remains optional. No new inputs. Expect 595/1,000 shuffled and 542/1,000
+circular forward gains at or below the original. Six gains in each
+control reach the earlier-window gain. Use exact decimal subtraction for
+the strict 0.05 ms cutoff. Reject a pair if either start occurs more than
+once on the tag before other exclusions. Rotate last to first for the
+planned one-step control.
