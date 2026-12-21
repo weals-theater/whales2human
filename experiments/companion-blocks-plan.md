@@ -54,3 +54,23 @@ movement, causal order or independent animals.
   Do not reinterpret these diagnostics as a new success criterion
   or combine them into a new claim. Check separately from the CSV
   and MAT files. No fit or new encounters.
+
+## After seeing one mixed REC, before splitting on gaps
+
+Only one of 59 REC labels on the eight eligible tags contains both
+states. Its 70 represented wearer anchors form ten runs at 60 s.
+Retaining REC leaves an upper tail of 137/252 for the call-weighted
+statistic. A REC label may span disconnected stretches of annotation,
+as seen in [#604](https://github.com/DenisSergeevitch/whales2human/pull/604).
+Which label is it, and is there support within a short stretch?
+
+For both carrier keys, keep the original H8 assignments. In each
+REC sort **all** dialogue onsets, any role or length, by time then
+row. Split before any gap greater than 30, 60 and 120 s in separate
+diagnostics. Do not reassign partners. Exclude a companion in a
+different stretch from its wearer anchor and count exclusions. Report
+mixed stretches, counts of anchors and regular/call counts in each arm,
+and the closest opposing represented anchors in the mixed REC. If no
+stretch has both states the local comparison is unsupported. Even a
+short gap cannot certify continuous recording. These are coverage
+diagnostics on the original recordings, not additional independent tests.
