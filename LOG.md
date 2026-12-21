@@ -1,40 +1,48 @@
-# Experiment log
+<a name="experiment-log"></a>
 
-[Open work](https://github.com/DenisSergeevitch/whales2human/pulls) · [Current theories](theories/current/) · [Failed theories](theories/failed/) · [Sources](SOURCES.md)
+# Журнал экспериментов
 
-**The question we are trying to settle** is whether a call predicts a recipient's change in behavior beyond what was already happening. The best starting point is [T01](theories/current/dive-intention.md). The caller's movement is a strong rival explanation. A new recording with a clearly identified listener would change what we can conclude.
+[Открытые запросы на слияние (PR)](https://github.com/DenisSergeevitch/whales2human/pulls) · [Текущие гипотезы](theories/current/) · [Гипотезы, не прошедшие проверку](theories/failed/) · [Источники](SOURCES.md)
 
-## Open tracks
+**Главный вопрос** — помогает ли сигнал одного кашалота предсказать, как изменится поведение другого, если мы уже знаем, что происходило до сигнала? Начать лучше с [T01](theories/current/dive-intention.md). Само движение животного, издающего сигнал, может объяснить наблюдаемую связь. Новая запись, где можно уверенно определить слушателя, помогла бы уточнить вывод.
 
-| ID | Take this on | Evidence that would move it forward | Owner and PR |
+<a name="open-tracks"></a>
+
+## Открытые направления
+
+| ID | Задача | Какие данные помогут продвинуться | Ответственный и PR |
 | --- | --- | --- | --- |
-| T01 | [Dive intentions](theories/current/dive-intention.md) | A new encounter with two identifiable whales and movement recorded before the cue | Unclaimed · [check PRs](https://github.com/DenisSergeevitch/whales2human/pulls?q=is%3Apr+is%3Aopen+T01) |
-| T02 | [A shared change of rhythm](theories/current/shared-rhythm.md) | An independently assigned pair where the earlier rhythm predicts the change before either new call | Unclaimed · [check PRs](https://github.com/DenisSergeevitch/whales2human/pulls?q=is%3Apr+is%3Aopen+T02) |
-| T03 | [Where a call ends](theories/current/endings.md) | An independently annotated recording that separates a real ending from an annotation boundary | Unclaimed · [check PRs](https://github.com/DenisSergeevitch/whales2human/pulls?q=is%3Apr+is%3Aopen+T03) |
+| T01 | [Намерение нырнуть](theories/current/dive-intention.md) | Новая встреча, где можно различить двух китов и проследить их движения до сигнала | Пока свободно · [проверить PR](https://github.com/DenisSergeevitch/whales2human/pulls?q=is%3Apr+is%3Aopen+T01) |
+| T02 | [Совместная смена ритма](theories/current/shared-rhythm.md) | Пара китов, которых удалось различить независимо от ритма. По прежнему ритму нужно предсказать перемену до того, как кто-либо из них начнёт новую серию | Пока свободно · [проверить PR](https://github.com/DenisSergeevitch/whales2human/pulls?q=is%3Apr+is%3Aopen+T02) |
+| T03 | [Где заканчивается кода](theories/current/endings.md) | Запись с независимой разметкой, которая позволит отличить реальный конец коды от границы, проведённой при разметке | Пока свободно · [проверить PR](https://github.com/DenisSergeevitch/whales2human/pulls?q=is%3Apr+is%3Aopen+T03) |
 
-Before a PR merges, the draft PR is the live ownership record. Put the track ID at the start of its title. Two contributors may deliberately test the same claim independently. Link the related work and say how the samples differ.
+Пока изменения не вошли в основную ветку, по черновику PR можно узнать, кто занимается задачей. Ставьте код направления в начале заголовка. Два участника могут намеренно проверять одну гипотезу независимо друг от друга. Дайте ссылку на связанную работу и поясните, чем различаются выборки.
 
-## Launch
+<a name="launch"></a>
 
-20 December 2026 · [@DenisSergeevitch](https://github.com/DenisSergeevitch) · Initial import, before public PRs. These are selected analyses of previously published materials. The named source teams collected the data. The reanalysis and any errors in it are ours.
+## Запуск проекта
 
-| ID | Question and record | Observation and comparison | Decision | Sources |
+20 декабря 2026 года · [@DenisSergeevitch](https://github.com/DenisSergeevitch) · Первая версия, до поступления публичных PR. Здесь собраны отдельные результаты повторного анализа ранее опубликованных материалов. Данные собрали коллективы, перечисленные в источниках. За повторный анализ и возможные ошибки в нём отвечаем мы.
+
+| ID | Вопрос и описание работы | Наблюдение и сравнение | Вывод | Источники |
 | --- | --- | --- | --- | --- |
-| W01 | [Can we hear the ending coming?](discoveries/closing.md) | Pacific matched sample 123/129 vs 105.17 expected | Transferred as a timing forecast | S01–S05 |
-| W02 | [Does the caller stay down?](discoveries/dive.md) | 42/45 vs 26.24 within-tag expectation, prior motion 43/45 | Caller association only | S01, S06 |
-| W03 | [Can both voices wait for click two?](discoveries/paired-starts.md) | 3/4 joint changes within 250 ms vs 0.98 expected | Temporal constraint, association exploratory | S01, S04 |
-| W04 | [Does a sharp acceleration predict a longer ending?](discoveries/fourth-click.md) | Matched Caribbean 48/99 vs 12 expected, Pacific 5/19 vs 4 | Context-dependent association | S01–S05, S07 |
-| F01 | [Does a rapid repeat invite an immediate reply?](theories/failed/rapid-invitation.md) | 9/132 rhythm breaks vs 6/87 after ordinary clicks | No consistent excess | S08–S10 |
-| F02 | [Does the new rhythm start a descent?](theories/failed/descent-command.md) | Both apparent responders had already tilted downward | Late cue cannot establish initiation | S01, S06 |
-| F03 | [Does a long gap mean exactly one click remains?](theories/failed/one-click-left.md) | In 129 matched Pacific cases 38 exact hits vs 73.17 expected | Abandon the exact-count version | S01–S05 |
-| F04 | [Does the dive-state result carry to six later dates?](theories/failed/dive-state.md) | 0.201 bits vs 0.075 from shuffled episodes, p = 0.0265 | Missed the planned 0.01 cutoff | S01, S06 |
+| W01 | [Слышно ли, что кода скоро закончится?](discoveries/closing.md) | В сопоставимой тихоокеанской выборке 123/129 верных прогнозов при ожидаемых 105,17 | Прогноз близкого окончания сработал и на другой выборке | S01–S05 |
+| W02 | [Надолго ли останется на глубине кашалот, издавший сигнал?](discoveries/dive.md) | По звуку угадали 42/45, при перестановке меток внутри записей каждого регистратора ожидалось 26,24. По движению до сигнала угадали 43/45 | Установлена связь только с поведением самого источника сигнала | S01, S06 |
+| W03 | [Могут ли оба кита дождаться второго щелчка друг друга?](discoveries/paired-starts.md) | Среди пар с разницей между началами код не более 250 мс оба голоса сменили ритм в 3/4 случаев при ожидаемых 0,98 случая | Время событий ограничивает возможные объяснения. Связь пока предварительная | S01, S04 |
+| W04 | [Предсказывает ли резкое ускорение более длинное продолжение коды?](discoveries/fourth-click.md) | В сопоставимой карибской выборке 48/99 при ожидаемых 12, в тихоокеанской — 5/19 при ожидаемых 4 | Связь зависит от условий | S01–S05, S07 |
+| F01 | [Побуждает ли быстрый повтор ответить сразу?](theories/failed/rapid-invitation.md) | Ритм нарушился в 9/132 случаев против 6/87 после обычных щелчков | Устойчивого превышения не обнаружили | S08–S10 |
+| F02 | [Начинается ли погружение в ответ на новый ритм?](theories/failed/descent-command.md) | Оба кита, которые, казалось, отреагировали, уже наклонились вниз | Сигнал прозвучал слишком поздно, чтобы объяснить начало движения | S01, S06 |
+| F03 | [Означает ли долгая пауза, что остался ровно один щелчок?](theories/failed/one-click-left.md) | Среди 129 сопоставимых тихоокеанских случаев 38 точных попаданий при ожидаемых 73,17 | Отказались от прогноза точного числа щелчков | S01–S05 |
+| F04 | [Сохранилась ли связь с фазой погружения в шесть более поздних дней?](theories/failed/dive-state.md) | 0,201 бита против 0,075 при перестановке эпизодов, p = 0,0265 | Заранее установленный порог 0,01 не пройден | S01, S06 |
 
-The [launch source ledger](SOURCES.md#use-log) records provenance. An ID refers to a question or result, never to an individual whale.
+Происхождение данных указано в [журнале использования источников](SOURCES.md#use-log). Каждый код ID относится к вопросу или результату. По нему нельзя определить отдельного кита.
 
-## Contributions
+<a name="contributions"></a>
 
-Add one dated row per PR. Use the actual PR link and owner. Preserve earlier rows and link corrections from both the old and new entries. If a track continues, update the owner and the next test above.
+## Вклад участников
 
-| Date | ID | Owner | PR | Prediction or change | Evidence and comparison | Decision and next step | Sources |
+Добавляйте по одной строке с датой для каждого PR. Указывайте действительную ссылку на PR и ответственного участника. Сохраняйте прежние записи. Если вносите исправление, дайте ссылку на него и в старой, и в новой записи. Если работа продолжается, обновите сведения об ответственном и следующей проверке в таблице направлений выше.
+
+| Дата | ID | Ответственный | PR | Прогноз или изменение | Данные и сравнение | Решение и следующий шаг | Источники |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 2026-12-20 | [Agent workflow](.agents/skills/autoresearch/SKILL.md) | @DenisSergeevitch | Direct maintainer update | Bundle autoresearch and replace the soft cover | The starter delegates scientific decisions and one PR to the contributor's agent. The lossless cover has two image pixels per display pixel. | No finding changed. The three research tracks remain open. | [S11](SOURCES.md#s11-cover), [S12](SOURCES.md#s12-autoresearch) |
+| 2026-12-20 | [Порядок работы агента](.agents/skills/autoresearch/SKILL.md) | @DenisSergeevitch | Прямое обновление от руководителя проекта | Включить в проект autoresearch и заменить нечёткое изображение обложки | Стартовый запрос поручает агенту участника принимать научные решения и подготовить один PR. Новая обложка сохранена без потерь с двукратным разрешением по каждой оси. | Результаты не изменились. Все три направления остаются открытыми. | [S11](SOURCES.md#s11-cover), [S12](SOURCES.md#s12-autoresearch) |

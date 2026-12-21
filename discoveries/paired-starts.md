@@ -1,30 +1,34 @@
-# W03 · Two voices change before the second click
+# W03 · Два голоса сменили ритм ещё до второго щелчка
 
-Two voices had been making fairly even five-click patterns. After a pause, both began a different pattern with two long gaps followed by two short ones. **How much of the first new call could the other whale have heard before starting?**
+Два голоса издавали довольно ровные серии по пять щелчков. После паузы оба перешли на новый ритм с двумя длинными интервалами, за которыми шли два коротких. **Какую часть новой коды первого кита мог услышать второй, прежде чем начал свою?**
 
-## Put the sounds on one clock
+<a name="put-the-sounds-on-one-clock"></a>
 
-Set the first arrival of the earlier call to zero. A negative margin means the later call had started before click two of the earlier call reached the recorder.
+## Сравним оба сигнала по одним часам
 
-| Encounter | Later voice starts | Earlier voice's second click | Margin |
+Примем за ноль момент, когда регистратор уловил первый щелчок более ранней коды. Отрицательная разница означает, что второй голос уже вступил, когда до регистратора дошёл второй щелчок первого голоса.
+
+| Эпизод | Начало коды второго голоса | Второй щелчок первого голоса | Разница |
 | --- | ---: | ---: | ---: |
-| 26 March 2015 · rows 1917/1918 | 139.0 ms | 254.5 ms | −115.5 ms |
-| 20 May 2018 · A6/b6 | 194.6 ms | 271.6 ms | −77.0 ms |
-| 26 March 2015 · rows 1784/1785 | 235.8 ms | 284.5 ms | −48.7 ms |
+| 26 марта 2015 года · строки 1917/1918 | 139,0 мс | 254,5 мс | −115,5 мс |
+| 20 мая 2018 года · A6/b6 | 194,6 мс | 271,6 мс | −77,0 мс |
+| 26 марта 2015 года · строки 1784/1785 | 235,8 мс | 284,5 мс | −48,7 мс |
 
-If both signals followed direct paths and were assigned correctly, a response to click two cannot reach a recorder before click two itself. The route from the first whale via the second to the recorder is at least as long as the direct path. That excludes waiting for the first new gap to finish. It leaves room for hearing the first click, noticing an overdue click, following a shared beat or reacting to the same event.
+Если оба сигнала шли прямым путём и источники определены верно, ответ на второй щелчок не может дойти до регистратора раньше самого щелчка. Путь от первого кита через второго до регистратора как минимум так же длинен, как прямой путь. Значит, второй кит не мог дождаться конца первого интервала новой коды и лишь затем вступить. Он мог услышать первый щелчок, заметить, что следующий запаздывает, следовать общему ритму или отреагировать на то же событие.
 
-The letters refer to local acoustic tracks. In May the original worksheet grouped several interleaved calls under one role. Our reading of the pressure recording separates two tracks. The third pair in the table has weaker evidence for who produced the calls. The recorder's arrival order alone cannot identify a leader.
+Буквы обозначают звуковые дорожки, выделенные в пределах одной записи. В исходной таблице за май несколько переплетающихся код отнесли к одной роли. По записи звукового давления мы различили две дорожки. Для третьей пары в таблице меньше уверенности в том, кто издал звуки. По одному лишь порядку прихода сигналов к регистратору нельзя установить, кто вёл за собой другого.
 
-## How often did both change?
+<a name="how-often-did-both-change"></a>
 
-We found 19 opportunities in five recordings. Select adjacent starts from different roles no more than 1.5 s apart. Each role's previous call must have finished before both starts, begun within 16 s of its own next start and opened with five regular clicks. Require at least two recorded clicks in each new call.
+## Как часто ритм меняли оба?
 
-- **Regular opening.** The first five clicks span 360–600 ms. The longest of those four gaps is at most 1.5 times the shortest. Extra clicks are allowed.
-- **Split five.** Exactly five clicks. Each of the first two gaps lasts 200–320 ms and each of the last two 100–200 ms. The opening pair takes at least 1.4 times as long as the closing pair.
+В пяти записях мы нашли 19 подходящих эпизодов. Берём два соседних начала код разных ролей с разницей по времени не более 1,5 с. Предыдущая кода каждой роли должна была закончиться до начала обеих новых код и начаться не более чем за 16 с до следующей коды той же роли. Её первые пять щелчков должны были звучать ровно. В каждой новой коде требуется минимум два записанных щелчка.
 
-Within 250 ms, **3 of 4** pairs both changed to split fives. Farther apart, **0 of 15** did. Sliding the outcomes cyclically against start offsets within each recording gives 0.98 joint changes on average in the closer group. Four of 252 rotation combinations reach three. These histories overlap and the observations helped shape the rule.
+- **Ровное начало.** От первого до пятого щелчка проходит 360–600 мс. Самый длинный из четырёх интервалов не более чем в 1,5 раза длиннее самого короткого. После пятого щелчка могут быть и другие.
+- **Пятёрка со сменой темпа.** Ровно пять щелчков. Каждый из первых двух интервалов длится 200–320 мс, каждый из последних двух — 100–200 мс. Первые два интервала в сумме как минимум в 1,4 раза длиннее последних двух.
 
-The close exception was rows 1796/1797. Widen the boundary to 300 ms and the result becomes **3 of 8**. An unchanged pair starts just 250.6 ms apart. This is an exploratory association after hearing both starts. It does not predict whether the other whale will enter.
+При разнице между началами до 250 мс включительно оба голоса перешли на пятёрки со сменой темпа в **3 из 4** пар. При большей разнице — в **0 из 15**. Если внутри каждой записи циклически сдвигать исходы относительно разницы во времени вступления, в группе близких стартов получается в среднем 0,98 совместной смены ритма. В четырёх из 252 сочетаний сдвигов таких смен было три. Часть эпизодов опирается на одни и те же предыдущие коды. Эти наблюдения уже использовались при выборе правила.
 
-[Sharma et al. dialogues](../SOURCES.md#s01-dominica-dialogues) · [Gubnitsky et al. May recordings](../SOURCES.md#s04-may-recordings) · [19 opportunities](../experiments/paired-starts.csv) · [Replay](../experiments/README.md#paired-starts) · [A harder prediction](../theories/current/shared-rhythm.md)
+Исключение в группе близких стартов — строки 1796/1797. Если увеличить порог до 300 мс, останется **3 совпадения из 8**. В одной паре ритм не изменился при разнице всего 250,6 мс. Это предварительное наблюдение, для которого нужно было услышать начало обеих код. Оно не позволяет предсказать, вступит ли второй кит.
+
+[Диалоги Шармы и соавторов](../SOURCES.md#s01-dominica-dialogues) · [Майские записи Губницкого и соавторов](../SOURCES.md#s04-may-recordings) · [19 эпизодов](../experiments/paired-starts.csv) · [Повторить расчёт](../experiments/README.md#paired-starts) · [Более сложный прогноз](../theories/current/shared-rhythm.md)

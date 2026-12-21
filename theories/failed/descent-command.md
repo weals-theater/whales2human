@@ -1,16 +1,16 @@
-# F02 · Did the new rhythm start a descent?
+# F02 · Начал ли кит погружаться из-за нового ритма?
 
-The two most promising shallow-water examples looked persuasive in depth alone. Another voice switched from an even rhythm to a split five. At that moment the tagged animal was rising slightly. Twenty seconds later it had moved deeper.
+Если смотреть только на глубину, два самых многообещающих примера у поверхности выглядели убедительно. Другой кит переходил от равномерного ритма к серии из пяти щелчков с двумя длинными паузами и двумя короткими. В этот момент животное с датчиком слегка поднималось. Двадцать секунд спустя оно уже было глубже.
 
-| Development recording | Depth at the call | Change in depth after 20 s | Pitch at the call | First sustained nose-down posture |
+| Запись из исходной выборки | Глубина в момент сигнала | Изменение глубины через 20 с | Наклон тела в момент сигнала | Когда появился устойчивый наклон головой вниз |
 | --- | ---: | ---: | ---: | --- |
-| 2 March 2015 · row 932 | 6.92 m | +7.10 m | −7.3° | 1.0 s earlier |
-| 26 March 2015 · row 1784 | 6.62 m | +4.90 m | −16.8° | Already present 10 s earlier |
+| 2 марта 2015 · строка 932 | 6,92 м | +7,10 м | −7,3° | На 1,0 с раньше |
+| 26 марта 2015 · строка 1784 | 6,62 м | +4,90 м | −16,8° | Уже наблюдался за 10 с до сигнала |
 
-**Both tagged animals had started tilting down before the new call.** The incoming rhythm cannot explain the start of that tilt. It remains possible that earlier signals or a common activity influenced both whales.
+**В обоих случаях животное с датчиком начало наклоняться головой вниз до новой коды.** Услышанным на записи новым ритмом нельзя объяснить начало этого наклона. Возможно, на обоих китов повлияли более ранние сигналы или совместная активность.
 
-For each event, we picked 20 other times on that tag with similar recent depth, vertical speed, pitch and pitch change. Only 2/20 and 0/20 led to at least a three-metre increase in depth. Those comparisons make the later movement interesting, but the two examples helped determine the target and time window. Matching was imperfect. In the second event the wearer also began a call about 236 ms later.
+Для каждого события мы выбрали на том же датчике ещё 20 моментов со сходными недавними значениями глубины, вертикальной скорости, наклона тела и изменения наклона. В первом случае глубина увеличилась хотя бы на три метра лишь в 2 из 20 сравнений, во втором — в 0 из 20. На этом фоне последующее движение заслуживает внимания. Однако при выборе самого показателя и временно́го окна мы уже знали об этих двух примерах. Подобранные случаи совпадали не во всём. Во втором эпизоде кит с датчиком примерно через 236 мс сам начал издавать коду.
 
-This is a retrospective case study. The cited dialogue rows use the header as row one. Local role labels can pool animals. No timing comparison here proves the listener heard or acted on a message.
+Мы разобрали эти случаи задним числом. В ссылках на строки таблицы диалогов заголовок считается первой строкой. В одной записи под одним номером роли могли объединить нескольких животных. Сравнение времени событий не доказывает, что предполагаемый слушатель услышал сообщение или отреагировал на него.
 
-[Dialogue annotations](../../SOURCES.md#s01-dominica-dialogues) · [Tag measurements](../../SOURCES.md#s06-depth-and-posture) · [Caller result](../../discoveries/dive.md) · [A better listener test](../current/dive-intention.md)
+[Разметка диалогов](../../SOURCES.md#s01-dominica-dialogues) · [Показания датчиков](../../SOURCES.md#s06-depth-and-posture) · [Результат для кита, издавшего сигнал](../../discoveries/dive.md) · [Как лучше проверить реакцию слушателя](../current/dive-intention.md)

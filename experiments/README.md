@@ -1,10 +1,14 @@
-# Reproduce the findings
+<a name="reproduce-the-findings"></a>
 
-Run from the root of a clone with **Python 3.11 or newer**. We used Python 3.12.4. Keep source material outside the checkout. The commands below use the original researchers' files or small summaries of our own decisions. The [source ledger](../SOURCES.md) identifies which is which.
+# Как воспроизвести результаты
 
-## Start with one file
+Выполняйте команды из корневой папки локальной копии репозитория. Нужен **Python 3.11 или новее**. Мы использовали Python 3.12.4. Храните исходные данные за пределами репозитория. Для одних расчётов нужны оригинальные файлы исследователей, для других достаточно небольших таблиц с результатами нашей разметки. В [реестре источников](../SOURCES.md) указано происхождение каждого набора данных.
 
-This reproduces the Dominica part of [W01](../discoveries/closing.md) and [F03](../theories/failed/one-click-left.md) from [Sharma et al.](../SOURCES.md#s01-dominica-dialogues). It needs no model, account or third-party Python package.
+<a name="start-with-one-file"></a>
+
+## Для начала достаточно одного файла
+
+Эти команды воспроизводят результаты [W01](../discoveries/closing.md) и [F03](../theories/failed/one-click-left.md) по записям у берегов острова Доминика из [работы Sharma и соавторов](../SOURCES.md#s01-dominica-dialogues). Модель, учётная запись и сторонние пакеты Python не нужны.
 
 ```sh
 D="$HOME/whales2human-inputs"
@@ -13,56 +17,68 @@ curl -fLsS https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/72
 python3 -I experiments/closing.py --dominica "$D/S01/sperm-whale-dialogues.csv"
 ```
 
-Expect **115 eligible**, 41 without a forecast, **71/74** correct within two clicks. With close same-date comparisons, the result is 52/54 versus 32.67 expected. The exact one-click forecast gives 34/54 versus 7.83. Compare the [Pacific reversal](../theories/failed/one-click-left.md).
+Под критерии отбора должны попасть **115 серий**. В 41 случае правило не даёт прогноза. В **71 из 74** остальных случаев после прогноза до конца серии действительно оставалось не больше двух щелчков. Среди серий, для которых удалось подобрать похожие примеры того же дня, результат составил 52 из 54 при ожидаемых 32,67. Для более строгого прогноза «остался ровно один щелчок» результат составил 34 из 54 при ожидаемых 7,83. Сравните с тем, [как изменился результат на тихоокеанских записях](../theories/failed/one-click-left.md).
 
-## Other recordings
+<a name="other-recordings"></a>
 
-Keep `D` set as above. Make a folder for each archive you choose. Pass one or more options to [closing.py](closing.py). For the CSV files it checks SHA-256 before reading. Preserve the original bytes and line endings.
+## Другие записи
 
-| Option | File or directory under `$D` | Expected within two | Matched vs expected |
+Оставьте у переменной `D` значение из предыдущего примера. Создайте отдельную папку для каждого выбранного архива. Передайте скрипту [closing.py](closing.py) один или несколько параметров. Перед чтением CSV-файлов скрипт сверяет контрольные суммы SHA-256. Не изменяйте содержимое файлов, включая символы конца строки.
+
+| Параметр | Файл или папка внутри `$D` | Верные прогнозы «не более двух щелчков» | Для серий с подобранными аналогами, фактическое и ожидаемое число |
 | --- | --- | ---: | ---: |
-| `--pacific` | [S02](../SOURCES.md#s02-pacific-codas) `S02/pacific_coda_data.csv` | 268/285 | 123/129 vs 105.17 |
-| `--galapagos` | [S03](../SOURCES.md#s03-galapagos-codas) `S03/codasp.galapagos.20260423.csv` | 10/13 | No matches |
-| `--may` | [S04](../SOURCES.md#s04-may-recordings) `S04/` with the worksheets below | 4/4 | 2/2 vs 0 |
-| `--birth` | [S05](../SOURCES.md#s05-birth-encounter) `S05/Haifa_annotations.csv` | 79/84 | 72/76 vs 42.17 |
+| `--pacific` | [S02](../SOURCES.md#s02-pacific-codas) `S02/pacific_coda_data.csv` | 268/285 | 123/129 при ожидаемых 105,17 |
+| `--galapagos` | [S03](../SOURCES.md#s03-galapagos-codas) `S03/codasp.galapagos.20260423.csv` | 10/13 | Аналогов нет |
+| `--may` | [S04](../SOURCES.md#s04-may-recordings) `S04/` с перечисленными ниже таблицами | 4/4 | 2/2 при ожидаемых 0 |
+| `--birth` | [S05](../SOURCES.md#s05-birth-encounter) `S05/Haifa_annotations.csv` | 79/84 | 72/76 при ожидаемых 42,17 |
 
-Example after downloading the [main Pacific CSV](https://osf.io/download/9hwmj/?version=2) from the credited archive and placing it in `$D/S02`.
+Например, скачайте [основной тихоокеанский CSV-файл](https://osf.io/download/9hwmj/?version=2) из архива исследователей, положите его в папку `$D/S02` и выполните команду.
 
 ```sh
 python3 -I experiments/closing.py --pacific "$D/S02/pacific_coda_data.csv"
 ```
 
-For the optional May replay, use `xlrd==2.0.2` in a virtual environment. The first worksheet gives click arrival times from column five onward. The 27 files follow the pattern `sw140a_Coda_2.xls`.
+Если хотите повторить расчёт по майским записям, установите `xlrd==2.0.2` в виртуальном окружении. Время прихода щелчков указано на первом листе каждой таблицы, начиная с пятого столбца. Имена 27 файлов построены по образцу `sw140a_Coda_2.xls`.
 
-- `sw140a` numbers 2, 3, 15, 16
-- `sw140b` numbers 7, 8, 11, 12, 13, 14, 25, 27, 28, 30, 31, 33, 36, 38
-- `sw143a` numbers 1 through 9
+- `sw140a` — номера 2, 3, 15, 16
+- `sw140b` — номера 7, 8, 11, 12, 13, 14, 25, 27, 28, 30, 31, 33, 36, 38
+- `sw143a` — номера с 1 по 9
 
-We omit `sw140b` numbers 19, 21 and 26 as overlapping views. The [input checksums](inputs.sha256) are relative to `$D` and cover all 27 spreadsheets, the five source CSVs and the 12 W02 tag files. They identify the launch inputs. The scripts do not fetch or execute source code.
+Мы исключили файлы `sw140b` под номерами 19, 21 и 26, поскольку они частично дублируют другие записи. В [списке контрольных сумм](inputs.sha256) пути указаны относительно `$D`. В него входят все 27 таблиц, пять исходных CSV-файлов и 12 файлов с датчиков для W02. По списку можно установить, какие версии файлов использовались при запуске проекта. Скрипты не скачивают и не запускают код из архивов.
 
-To compare checksums for the files you have, run this from the checkout on macOS or Linux. Change the source prefix to the collection you are checking.
+Чтобы сверить контрольные суммы имеющихся файлов в macOS или Linux, выполните команду из корня репозитория. Замените `S04/` префиксом нужной коллекции.
 
 ```sh
 grep '  S04/' experiments/inputs.sha256 | (cd "$D" && shasum -a 256 -c -)
 ```
 
-## Which recordings count
+<a name="which-recordings-count"></a>
 
-The [Dominica dialogue file](../SOURCES.md#s01-dominica-dialogues) has 13 dates. Its development dates are 2014-04-16, 2014-04-24, 2014-04-29, 2015-03-02, 2015-03-19, 2015-03-26 and 2015-03-31. The six remaining dates from 2015-04-01 onward have already been scored. [F04](../theories/failed/dive-state.md) preserves the result. They cannot provide another unseen test. Do not select settings on them.
+## Какие записи учитываются
 
-One event can appear on multiple tags. W01 keeps the first view of equal-length Dominica or May sequences whose gaps differ by less than 2 ms on different recorders that day. A study assigning calls to wearers must instead exclude disputed credits. Never count multiple views as independent evidence. The dialogue table is a partial annotation. An empty interval cannot establish silence.
+В [файле с записями диалогов у Доминики](../SOURCES.md#s01-dominica-dialogues) представлены 13 дат. Для разработки правил использовали семь из них — 2014-04-16, 2014-04-24, 2014-04-29, 2015-03-02, 2015-03-19, 2015-03-26 и 2015-03-31. На остальных шести датах, начиная с 2015-04-01, правила уже проверяли. Результат сохранён в [F04](../theories/failed/dive-state.md). Эти записи уже знакомы исследователям. Повторный расчёт по ним нельзя считать проверкой на новых данных. Не подбирайте по ним параметры.
 
-## Dive forecasts
+Одно событие могут записать несколько датчиков. В W01 для серий одинаковой длины из записей у Доминики и майских записей мы оставляем первый вариант, если на разных регистраторах в один и тот же день все соответствующие интервалы различаются менее чем на 2 мс. Если же исследование предполагает, что звуки издаёт именно кит с датчиком, исключайте серии со спорным авторством. Несколько записей одного события нельзя считать независимыми наблюдениями. Таблица диалогов размечена лишь частично. Отсутствие отметок в каком-либо промежутке ещё не доказывает, что там была тишина.
 
-[W02](../discoveries/dive.md) has two levels of reproduction.
+<a name="dive-forecasts"></a>
+
+## Прогноз погружения
+
+Результат [W02](../discoveries/dive.md) можно проверить на двух уровнях. Сначала запустите расчёт по готовой таблице.
 
 ```sh
 python3 -I experiments/dive.py
 ```
 
-The [45 derived events](dive-events.csv) have source row locators and three binary decisions. `fast` means the fifth click arrived under half a second from the first. `descending` means prior downward speed reached 0.9 m/s. `away` means at least 20 minutes to the next sustained visit to the top 10 m. This script recomputes **42 sound hits, 43 movement hits and 26.24 expected**. It counts every possible reassignment of fast labels within a tag and compares whole dates separately.
+В таблице [45 отобранных событий](dive-events.csv) указаны номера строк исходных данных и три признака, каждый из которых принимает одно из двух значений.
 
-For the original sensor replay, download the 12 processed `prh10.mat` files listed under S06 in [inputs.sha256](inputs.sha256) from [Jacobs et al.](../SOURCES.md#s06-depth-and-posture). Put them in `$D/S06`. Together they occupy about 577 MB. Install NumPy and SciPy in an isolated environment. The example also installs the optional May reader.
+- `fast` — от первого до пятого щелчка прошло меньше полусекунды.
+- `descending` — до этого кит погружался со скоростью не менее 0,9 м/с.
+- `away` — до следующего устойчивого возвращения в верхний 10-метровый слой воды прошло не менее 20 минут.
+
+Скрипт заново подсчитывает число верных прогнозов. Должно получиться **42 по звуку, 43 по движению и 26,24 в среднем при перестановке меток**. Скрипт перебирает все способы перераспределить метки быстрого начала в пределах записей каждого датчика. Отдельно он сравнивает результаты по целым дням.
+
+Для повторного расчёта по показаниям датчиков скачайте из [архива Jacobs и соавторов](../SOURCES.md#s06-depth-and-posture) 12 обработанных файлов `prh10.mat`, перечисленных в разделе S06 файла [inputs.sha256](inputs.sha256). Поместите их в `$D/S06`. Вместе они занимают около 577 МБ. Установите NumPy и SciPy в изолированном окружении. В примере также устанавливается дополнительный пакет для чтения майских таблиц.
 
 ```sh
 python3 -m venv .venv
@@ -71,28 +87,34 @@ python3 -m venv .venv
 .venv/bin/python -I experiments/closing.py --may "$D/S04"
 ```
 
-We ran the pressure replay with NumPy 2.4.6 and SciPy 1.15.3. It reconstructs the three decisions on all 45 original rows. It replaces the first pressure sample, stops before possible tag release, and requires complete coverage. This run keeps the sample fixed. It cannot test the original caller assignments or independently reselect the excursions. The medians in the report come from the original continuous-time analysis.
+Мы повторили расчёт по данным о давлении с NumPy 2.4.6 и SciPy 1.15.3. Скрипт восстанавливает все три признака для каждой из 45 исходных строк. Он заменяет первое измерение давления, прекращает обработку до возможного отсоединения датчика и требует полных данных за нужный период. Выборка при этом остаётся прежней. Таким способом нельзя проверить, правильно ли определили издавшего звук кита, или независимо отобрать эпизоды погружения заново. Медианы в отчёте взяты из исходного анализа в непрерывном времени.
 
-## Paired starts
+<a name="paired-starts"></a>
+
+## Когда два голоса начинают почти одновременно
 
 ```sh
 python3 -I experiments/paired_starts.py
 ```
 
-[W03](../discoveries/paired-starts.md) uses [19 derived opportunities](paired-starts.csv). The `earlier` and `later` columns refer to source row numbers or local reconstructed May tracks. `lag_ms` is the delay from the earlier to the later start. `margin_ms` subtracts the earlier voice's first gap from that delay. `both_split` records whether both new calls met the split-five definition.
+В [W03](../discoveries/paired-starts.md) использованы [19 отобранных пар](paired-starts.csv). Столбцы `earlier` и `later` указывают на номера строк в исходных данных или на звуковые дорожки, восстановленные в пределах майских записей. В `lag_ms` указано, на сколько миллисекунд позже вступил второй голос. Чтобы получить `margin_ms`, из этой задержки вычитают первый интервал между щелчками первого голоса. В `both_split` отмечено, соответствуют ли обе новые серии критериям пятёрки с двумя длинными и двумя короткими интервалами.
 
-The script rotates outcomes cyclically within each recording, preserving their order. Expect **3/4 versus 0/15**, a mean of 0.98 among the four under rotation, and **3/8** at 300 ms. The rotation replay takes the acoustic analysis as input. A new interpretation of the tracks should preserve the original scoring alongside the proposed change.
+Скрипт циклически сдвигает результаты внутри каждой записи, сохраняя их порядок. Ожидаемый результат — **3/4 против 0/15**. При циклических сдвигах среди четырёх близких по времени пар ритм обоих голосов меняется в среднем в 0,98 случая. При пороге 300 мс наблюдаемый результат составляет **3/8**. Проверка со сдвигом использует уже готовые результаты акустического анализа. Если предлагаете другую интерпретацию дорожек, приведите новый и исходный расчёты рядом.
 
-## Fourth click
+<a name="fourth-click"></a>
 
-[W04](../discoveries/fourth-click.md) comes with [counts by source and day](fourth-by-day.csv). Each row records the number of sharp and mild openings, the number in each group reaching seven, the matched subset and its reference. The reference is stored in sixths because a case can have one, two or three comparison calls. Divide the sum of `expected_sixths` by six.
+## Четвёртый щелчок
+
+К [W04](../discoveries/fourth-click.md) приложены [подсчёты по источникам и дням](fourth-by-day.csv). Каждая строка показывает, сколько серий начиналось с резкого и сколько с умеренного ускорения, сколько в каждой группе достигло семи щелчков, для скольких удалось подобрать аналоги и сколько случаев ожидалось по этим аналогам. Ожидаемое число записано в шестых долях, поскольку для каждого случая может найтись одна, две или три серии для сравнения. Сложите значения `expected_sixths` и разделите сумму на шесть.
 
 ```sh
 python3 -I experiments/fourth.py
 ```
 
-The four Caribbean groups give **51/107 versus 34/1,293**, with **48/99 versus 12 expected** after matching. The summary replay does not regenerate the original pairings or the reassignment of clicks hidden by overlap. Use [the selection rules](../discoveries/fourth-click.md) and [sources](../SOURCES.md) to challenge those steps.
+В четырёх карибских выборках семи щелчков достигли **51 из 107** серий с резким ускорением и **34 из 1 293** с умеренным. После подбора аналогов получилось **48 из 99 при ожидаемых 12**. Повторный расчёт по сводной таблице не воспроизводит сам подбор аналогов и распределение щелчков между голосами при наложении серий. Чтобы проверить эти этапы, воспользуйтесь [правилами отбора](../discoveries/fourth-click.md) и [исходными данными](../SOURCES.md).
 
-## Contributions
+<a name="contributions"></a>
 
-When reporting a discrepancy, give the source release, command, environment, observed value and comparison. Include the failing case in your PR. Preserve the public launch result when proposing a correction and link the two records in [LOG.md](../LOG.md).
+## Как сообщить о расхождении
+
+Укажите версию данных, команду, окружение, полученное значение и результат, с которым вы его сравниваете. Включите в запрос на внесение изменений (PR) пример, где расчёт не сошёлся. Если предлагаете исправление, сохраните результат, опубликованный при запуске проекта, и свяжите обе записи ссылками в [LOG.md](../LOG.md).

@@ -1,12 +1,12 @@
-# Findings and their limits
+# Что удалось выяснить и где границы выводов
 
-A **coda** is a short pattern of clicks. A **gap** is the interval from one click to the next within a pattern. A **role** is a label for a sound source in a particular recording. The same number in another recording can refer to a different animal.
+**Кода** — короткая серия щелчков с определённым ритмом. **Интервал** — время между двумя соседними щелчками внутри коды. **Роль** — условная метка источника звука в конкретной записи. В другой записи тот же номер может обозначать другого кашалота.
 
-| Record | Prediction | Status | What you can inspect |
+| Код | Что предсказываем | Что показала проверка | Что можно проверить самостоятельно |
 | --- | --- | --- | --- |
-| [W01](closing.md) | How soon a rapid sequence ends | Transferred across collections | Raw annotation replay, same-date controls, abstentions |
-| [W02](dive.md) | How long the caller stays submerged | Exploratory, seven dates | All 45 decisions, movement comparison and original sensor replay for the selected events |
-| [W03](paired-starts.md) | When two voices can start a different rhythm | A timing bound in selected cases | 19 derived pairs, an exception and rotations within recordings |
-| [W04](fourth-click.md) | Whether a call will reach seven clicks | Stronger in the Caribbean sample | Counts by date, coverage and matched openings |
+| [W01](closing.md) | Как скоро закончится быстрая серия | Правило сработало на нескольких коллекциях записей | Повторить расчёт по исходной разметке, сравнить серии за один день, посмотреть случаи без прогноза |
+| [W02](dive.md) | Как долго издавший щелчки кит останется на глубине | Предварительный результат по записям за семь дней | Изучить все 45 прогнозов, сравнить их с прогнозом по движению и повторить расчёт по исходным показаниям датчиков для выбранных эпизодов |
+| [W03](paired-starts.md) | Когда два голоса могут перейти на новый ритм | В отдельных случаях удалось установить, на какой щелчок второй кит уже не мог отреагировать | Изучить 19 отобранных пар, исключение из правила и циклические сдвиги внутри каждой записи |
+| [W04](fourth-click.md) | Прозвучит ли седьмой щелчок | В карибской выборке связь сильнее | Посмотреть подсчёты по дням, полноту данных и сравнение код с похожим началом |
 
-Some findings predict recorded structure. Others describe the caller's own behavior. The [recipient question](../theories/current/dive-intention.md) remains open. See [unsuccessful tests](../theories/failed/) before proposing a new experiment.
+Одни результаты позволяют предсказать, как продолжится записанная серия. Другие описывают поведение самого кита, который её издал. [Что сделает второй кит](../theories/current/dive-intention.md), пока неясно. Перед новым экспериментом стоит посмотреть, [какие проверки уже дали отрицательный результат](../theories/failed/).

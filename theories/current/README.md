@@ -1,11 +1,11 @@
-# Current theories
+# Открытые вопросы
 
-These are open questions. Each page proposes a test. No result has been counted from the proposed future sample.
+На каждой странице предложена проверка гипотезы. Данные, на которых её предстоит проверить, пока не вошли в результаты.
 
-| Track | What a new contributor could bring |
+| Направление | Чем можно помочь |
 | --- | --- |
-| [T01 · Dive intentions](dive-intention.md) | A new encounter with an identifiable listener and earlier movement. This is the priority. |
-| [T02 · Shared rhythm](shared-rhythm.md) | A timing prediction that works before the second voice enters. |
-| [T03 · Endings](endings.md) | Independent boundaries for a call, preferably from another recording team. |
+| [T01 · Сигнал перед погружением](dive-intention.md) | Приоритетная задача — найти новую запись встречи, где можно определить, какой кит мог услышать сигнал, и проследить его движения до сигнала. |
+| [T02 · Общий ритм](shared-rhythm.md) | Предсказать время вступления второго голоса до того, как он прозвучит. |
+| [T03 · Конец серии](endings.md) | Независимо определить границы серии щелчков. Особенно ценна разметка другой исследовательской группы. |
 
-Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).
+Прежде чем взяться за задачу, проверьте, [кто ею уже занимается](../../LOG.md#open-tracks) и [какие PR открыты](https://github.com/DenisSergeevitch/whales2human/pulls). Новое направление можно предложить в черновике PR. Соблюдайте [правила проекта](../../AGENTS.md).

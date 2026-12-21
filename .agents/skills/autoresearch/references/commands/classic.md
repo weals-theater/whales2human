@@ -1,37 +1,43 @@
-# Autoresearch loop for one whale question
+# Исследовательский цикл для одного вопроса о китах
 
-Adapted from the Autoresearch v2.2.2 Classic loop by Udit Goenka. See the [license](../../LICENSE). Use the [project evidence rules](../../../../../AGENTS.md#evidence-we-can-review) at every iteration.
+Основано на цикле Autoresearch v2.2.2 Classic, автор — Udit Goenka. См. [лицензию](../../LICENSE). На каждом этапе соблюдай [требования проекта к доказательствам](../../../../../AGENTS.md#evidence-we-can-review).
 
-## Establish the baseline
+<a name="establish-the-baseline"></a>
 
-Infer the following from the question and data. Fill gaps by inspecting source documentation and available recordings. Record any unresolved assumption and its consequences. No setup questionnaire is needed.
+## Определи, с чем сравнивать результат
 
-| Setting | Decide before scoring |
+Опираясь на вопрос и данные, определи параметры из таблицы. Недостающие сведения ищи в документации к источникам и доступных записях. Зафиксируй все допущения, которые пока нельзя проверить, и их последствия. Предварительный опрос не нужен.
+
+| Параметр | Что решить до расчёта |
 | --- | --- |
-| Goal | Which two explanations make different predictions, and when? |
-| Scope | Which animals, recordings, dates and events qualify? What can each whale have heard by prediction time? |
-| Metric and direction | Pick the primary score, what improvement matters and what would disprove the claim. Include an uncertainty rule and an inconclusive outcome. |
-| Verify | Specify a repeatable command and input versions. Define the numerator, denominator and the table of misses it must produce. |
-| Guard | Require independent source assignment, sufficient coverage, a fair baseline and separation of training and evaluation encounters. |
+| Цель | Какие два объяснения дают разные прогнозы и в какой момент? |
+| Границы исследования | Какие животные, записи, даты и события подходят для анализа? Что мог услышать каждый кит к моменту прогноза? |
+| Метрика и направление изменения | Выбери основную метрику и укажи, какое улучшение существенно и что опровергло бы гипотезу. Определи, как учитывать неопределённость и в каком случае данных будет недостаточно для вывода. |
+| Воспроизведение | Укажи команду для повторного запуска и версии входных данных. Определи числитель, знаменатель и содержание таблицы ошибок, которую должна выдавать команда. |
+| Условия проверки | Потребуй независимого определения источников звука, достаточной полноты записей, корректного базового сравнения и разделения встреч животных на обучающие и проверочные. |
 
-Commit this plan on the research branch before examining outcomes. Record previously viewed data as exploratory. Inspect code and data terms before running anything. Keep raw inputs and working files outside the public tree.
+До просмотра результатов сохрани план отдельным коммитом в исследовательской ветке. Анализ уже просмотренных данных пометь как поисковый. Перед любым запуском изучи код и условия использования данных. Не размещай необработанные данные и рабочие файлы в публичной части репозитория.
 
-Use [existing experiments](../../../../../experiments/README.md) to understand the closest baseline. For example, `python3 -I experiments/dive.py` scores the caller's sound and preceding motion on the same 45 events. Its 42 sound hits versus 43 movement hits explain why a new listener test needs movement history. Replaying a table checks arithmetic. Only new observations can independently replicate the pattern.
+Изучи [существующие эксперименты](../../../../../experiments/README.md), чтобы выбрать наиболее подходящее базовое сравнение. Например, команда `python3 -I experiments/dive.py` оценивает на одних и тех же 45 событиях два прогноза для животного, подавшего сигнал. Прогноз по звуку верен в 42 случаях, а по предшествующему движению — в 43. Отсюда видно, почему при новой проверке реакции слушателя нужно учитывать, как он двигался до сигнала. Повторный расчёт по той же таблице проверяет арифметику. Для независимого подтверждения закономерности нужны новые наблюдения.
 
-## Iterate
+<a name="iterate"></a>
 
-1. **Review.** Read the last result and its strongest rival explanation. Pick one observation that separates them. If a null result already settles the stated test, preserve it.
-2. **Modify.** Change one assumption or comparison on development data. Commit the change and its rationale before scoring. Preserve the previous version and score.
-3. **Verify.** Score both explanations on the same eligible opportunities. For a response forecast compare the listener's own history and the shared situation with that same information plus the caller's cue. Include a control that breaks the proposed link while preserving ordinary rhythm or behavior.
-4. **Guard.** Keep all recordings of the same exchange together. Split by date at minimum, fit on training groups only and check the [spent dates](../../../../../experiments/README.md#which-recordings-count). Check for a response already in progress, echo, uncertain attribution and missing coverage. Missing annotations cannot establish silence.
-5. **Decide.** Keep an improvement as a candidate only if it survives the guards. Retire a failed prediction with the counterexample. Label ambiguous or underpowered evidence inconclusive. A failed command is an error to fix. Avoid treating it as evidence.
-6. **Log.** Keep a compact record of each attempt with the plan commit, data IDs, change, observed score, baseline, uncertainty, exclusions, verdict and reason. Preserve rejected attempts in the report. Never optimize the number of trials, files or positive findings.
-7. **Repeat** while a materially different test could resolve uncertainty within the available time, data and resources. A new prediction after seeing the outcome needs a new plan and untouched evidence. Avoid cycling through cutoffs to rescue a failed idea.
+## Пройди цикл проверки
 
-## Independent check and stopping rule
+1. **Разбери прошлый результат.** Изучи его и наиболее убедительное альтернативное объяснение. Выбери наблюдение, позволяющее их различить. Если отсутствие эффекта уже даёт ответ на поставленный вопрос, сохрани этот результат.
+2. **Внеси одно изменение.** На данных для разработки измени одно допущение или способ сравнения. До расчёта зафиксируй изменение и его обоснование в коммите. Сохрани предыдущую версию и её оценку.
+3. **Сравни прогнозы.** Оцени оба объяснения на одних и тех же подходящих случаях. Для прогноза ответа сначала используй предыдущее поведение слушателя и общую обстановку, затем добавь к ним признак сигнала другого кита. Включи контрольное сравнение, которое разрывает предполагаемую связь, сохраняя обычный ритм или поведение.
+4. **Проверь условия.** Не разделяй записи одного и того же обмена сигналами. Группируй данные как минимум по дате, подбирай параметры только на обучающих группах и сверься со списком [уже использованных дат](../../../../../experiments/README.md#which-recordings-count). Проверь, не началась ли реакция заранее, нет ли эха, сомнений в определении источника или пропусков в записи. Отсутствие разметки не доказывает, что киты молчали.
+5. **Сделай вывод.** Считай улучшение перспективным, только если оно выдержало эти проверки. Отвергнутый прогноз сохрани вместе с контрпримером. Если данные неоднозначны или у проверки недостаточна статистическая мощность, укажи, что определённого вывода нет. Сбой команды нужно исправить. Он ничего не доказывает о гипотезе.
+6. **Запиши результат.** Для каждой попытки кратко укажи коммит с планом, идентификаторы данных, изменение, полученную оценку, базовое значение, неопределённость, исключения, вывод и его причину. Сохрани отклонённые варианты в отчёте. Не гонись за количеством испытаний, файлов или положительных результатов.
+7. **Повтори цикл**, если за имеющееся время с доступными данными и ресурсами существенно другая проверка способна снять неопределённость. Чтобы предложить новый прогноз после просмотра результата, нужны новый план и ещё не использованные данные. Не перебирай пороговые значения ради спасения неудачной идеи.
 
-Before making a claim, recount decisive cases directly from source locators or use a second implementation. Check the estimate by encounter and the influence of the largest group. Document disagreements and correct the original analysis openly.
+<a name="independent-check-and-stopping-rule"></a>
 
-Freeze the final rule before scoring any reserved encounters. Score once, report all misses and keep those encounters marked as used. If no independent recordings exist, report the precise exploratory limit. Distinguish an independent calculation on the same data from replication on different encounters.
+## Независимая проверка и условие остановки
 
-Stop with one defensible answer, a demonstrated counterexample or a specific evidence gap that rules out further useful tests with available resources. Return to the [submission steps](../../SKILL.md#run-and-submit). A reproducible failure is a valid result.
+Прежде чем формулировать утверждение, пересчитай решающие случаи непосредственно по указанным местам в исходных данных или воспользуйся второй реализацией метода. Сверь оценку по отдельным встречам и проверь влияние самой большой группы. Зафиксируй расхождения и открыто исправь исходный анализ.
+
+Зафиксируй окончательное правило до оценки на встречах, отложенных для проверки. Проведи расчёт один раз, сообщи обо всех ошибках и оставь эти встречи помеченными как использованные. Если независимых записей нет, точно укажи, какие выводы позволяет сделать поисковый анализ. Различай независимый расчёт на тех же данных и подтверждение результата на других встречах.
+
+Заверши работу, когда получишь один обоснованный ответ, убедительный контрпример или установишь, каких именно данных не хватает для дальнейших содержательных проверок с доступными ресурсами. Вернись к [порядку отправки результата](../../SKILL.md#run-and-submit). Воспроизводимый отрицательный результат тоже ценен.

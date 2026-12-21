@@ -1,32 +1,36 @@
-# F01 · Does a rapid repeat invite an immediate reply?
+# F01 · Побуждает ли быстрый повтор щелчка к немедленному ответу?
 
-**The second train broke pace about equally often after a rapid repeat and an ordinary click.** One apparent reply even arrived first at another receiver.
+**После быстрого повтора и после обычного щелчка ритм второй серии сбивался примерно одинаково часто.** На другом регистраторе один из предполагаемых ответов даже пришёл раньше самого сигнала.
 
-The [crow study](../../SOURCES.md#s10-crow-study) linked vocal signals with observed behavior. Here we chose the next click of another sound source as the observable action. The recordings contain sustained trains of individual clicks. This test has limited power to tell us how animals exchange whole social codas. Acoustic paths do not guarantee distinct identified whales.
+В [исследовании ворон](../../SOURCES.md#s10-crow-study) учёные сопоставляли голосовые сигналы с наблюдаемым поведением. Мы выбрали в качестве наблюдаемого действия следующий щелчок другого источника звука. В записях слышны длинные серии отдельных щелчков. Такой опыт мало что говорит о том, как киты обмениваются целыми кодами при общении. Даже если звук приходит разными путями, нельзя быть уверенным, что это разные киты и что мы знаем, какие именно.
 
-## Hawaii
+<a name="hawaii"></a>
 
-We estimated each period from two recent, similar intervals. For the sustained-speed version, both of the next two gaps from the first train had to be below 80% of its prior mean and together exceed 130%. That uses a later click, making this a retrospective comparison. Directions for the second source were selected from its prior pulses. We scored a rhythm break when its return differed from its own forecast by more than 20% of its period.
+## Гавайи
 
-| Set of [NOAA array minutes](../../SOURCES.md#s08-hawaiian-array) | Breaks after rapid repetition | Breaks after ordinary clicks |
+Для каждой серии мы оценивали период по двум последним близким по длительности интервалам. В варианте со стойким ускорением каждый из двух следующих интервалов первой серии должен был быть короче 80% её прежнего среднего интервала, а их сумма — превышать 130% этого среднего. Поскольку для такой проверки нужен ещё один щелчок, сравнение проводилось задним числом. Направление на второй источник определяли по его предыдущим импульсам. Считали, что ритм нарушился, если следующий щелчок второго источника отклонялся от прогноза по его собственному ритму более чем на 20% его периода.
+
+| Минутные фрагменты [записей гидрофонов NOAA](../../SOURCES.md#s08-hawaiian-array) | Сбои после быстрого повтора | Сбои после обычного щелчка |
 | --- | ---: | ---: |
-| First 12 | 6 / 67 | 2 / 40 |
-| Next 12 | 3 / 65 | 4 / 47 |
-| Together | **9 / 132** | **6 / 87** |
+| Первые 12 | 6 / 67 | 2 / 40 |
+| Следующие 12 | 3 / 65 | 4 / 47 |
+| Всего | **9 / 132** | **6 / 87** |
 
-All nine after rapid clicks came from encounter 266, which supplied 111 of the 132 comparisons. Some comparisons used the same return. Counting each return once and dropping the one shared by both groups gives 9/126 versus 6/82. The number of independent encounters is far smaller than either denominator.
+Все девять сбоев после быстрых щелчков пришлись на встречу 266, к которой относятся 111 из 132 сравнений. В некоторых сравнениях использовался один и тот же следующий щелчок. Если считать каждый такой щелчок один раз и исключить единственный, попавший в обе группы, получится 9/126 против 6/82. Независимых встреч гораздо меньше, чем наблюдений в любой из двух групп.
 
-A second question asks whether a shifted return landed close to a rapid click. In the rapid group, 32 returns were close, versus 30.09 expected from changing relative phase within the available intervals. **Zero** were both close and sufficiently displaced, versus **1.48** expected. Phase shifts estimate coincidences for the observed intervals. The ordinary comparison above tests whether the intervals themselves changed.
+Затем мы спросили, оказывался ли щелчок, отклонившийся от своего ритма, близок по времени к быстрому щелчку. В группе быстрых повторов близко по времени прозвучали 32 щелчка. При сдвиге фазы одной серии относительно другой в пределах доступных интервалов ожидалось 30,09 таких совпадения. **Ни один** щелчок не оказался одновременно и близким по времени, и достаточно сильно сдвинутым относительно прогноза. Ожидалось **1,48** такого случая. Сдвиг фазы позволяет оценить число случайных совпадений при наблюдаемых интервалах. Сравнение с обычными щелчками выше проверяет, изменились ли сами интервалы.
 
-To locate the excerpts, use the DCLDE Oʻahu release. These are inclusive minute starts in 2017 UTC.
+Фрагменты можно найти в архиве DCLDE Oʻahu. Ниже указано время начала каждой минуты в 2017 году по UTC. Обе границы диапазона включены.
 
-- First set, Aug 1 00:05–07 and Oct 28 18:05–07, 20:38–40 and 20:47–49.
-- Second set, Aug 1 00:08–10, Oct 2 03:29–31 and Oct 28 18:12–14 and 20:41–43.
+- Первая группа — 1 августа 00:05–07 и 28 октября 18:05–07, 20:38–40 и 20:47–49.
+- Вторая группа — 1 августа 00:08–10, 2 октября 03:29–31 и 28 октября 18:12–14 и 20:41–43.
 
-## Norway
+<a name="norway"></a>
 
-In a separate [WhaleSonic](../../SOURCES.md#s09-whalesonic) screen, one short interval qualified as a speed-up. A join required a shift of over 20% of the second train's own period, arrival within 10% of a period of the cue or its successor, and improvement over the expected alignment. The first 14 minutes gave 1 apparent join in 21 fast comparisons, versus 0.77 expected after shifting phase. Another 21 minutes gave 0 in 31, with zero expected.
+## Норвегия
 
-On **2 January 2024 at 18:18:30 UTC** the apparent reply arrived 19.83 ms later on buoy B and **348.94 ms earlier** on buoy D. On A it arrived 280.24 ms later. C was ambiguous. Each difference uses one instrument's clock. A response to that particular click cannot precede it at a receiver if the same events were matched on their direct paths. A rival pulse assignment also weakens the supposed speed-up.
+В отдельной проверке по записям [WhaleSonic](../../SOURCES.md#s09-whalesonic) для ускорения хватало одного короткого интервала. Совпадение ритмов засчитывали при выполнении трёх условий. Следующий щелчок второй серии должен был отклониться от прогноза более чем на 20% её собственного периода, прозвучать не дальше чем в 10% периода от предполагаемого сигнала или следующего за ним щелчка и совпасть с ними по времени точнее, чем ожидалось. За первые 14 минут нашли одно возможное совпадение в 21 сравнении с ускорением при ожидаемых 0,77 после сдвига фазы. Ещё за 21 минуту получили 0 из 31 при ожидаемом нуле.
 
-These are archived analyses. The source windows and results are provided for independent remeasurement. The acoustic tracking pipeline is outside this release. A separate test with identified social calls and a forecast made before the other caller enters remains open in [T02](../current/shared-rhythm.md).
+**2 января 2024 года в 18:18:30 UTC** предполагаемый ответ пришёл на буй B на 19,83 мс позже сигнала, а на буй D — **на 348,94 мс раньше**. На буй A он пришёл на 280,24 мс позже. Запись буя C неоднозначна. Каждую разницу измеряли по часам одного прибора. Если на буях правильно сопоставили одни и те же события и звук шёл напрямую, ответ на конкретный щелчок не мог прийти раньше самого щелчка. При другом правдоподобном распределении импульсов по источникам и само ускорение становится менее убедительным.
+
+Это архивные расчёты. Мы указали отрезки исходных записей и полученные результаты, чтобы другие исследователи могли повторить измерения независимо. Программы для отслеживания источников звука в эту версию проекта не входят. В [T02](../current/shared-rhythm.md) остаётся открытой отдельная задача — проверить общение китов, установив источники код и сделав прогноз до вступления второго кита.

@@ -1,56 +1,68 @@
-# Working on whales2human
+# Как работать над whales2human
 
-These rules apply to the entire repository, to people and to their agents.
+Эти правила действуют во всём репозитории и относятся как к людям, так и к их агентам.
 
-Our goal is to learn whether a specific sound predicts what another sperm whale does next beyond its prior behavior and their shared situation. We prioritize independent evidence about recipients. Reliable discoveries about timing and strong counterexamples also belong here. A completed experiment alone is not a discovery.
+Мы хотим выяснить, помогает ли конкретный звук предсказать следующее действие другого кашалота, если уже известны его предыдущее поведение и общая для обоих животных обстановка. В первую очередь нас интересуют независимые данные о том, кто мог услышать сигнал. Здесь также уместны надёжно установленные закономерности во времени и убедительные контрпримеры. Само завершение эксперимента ещё не означает открытия.
 
-## Start here
+<a name="start-here"></a>
 
-For autonomous research, read and follow the bundled [`$autoresearch` skill](.agents/skills/autoresearch/SKILL.md) directly, even if a different version is installed globally. Start from the scientific goal above. Choose the hypothesis, data, comparison, failure condition and next experiment yourself. Document those choices in the branch. Skip setup questions and contributor sign-off on the science.
+## С чего начать
 
-1. Read [README.md](README.md), [LOG.md](LOG.md), [SOURCES.md](SOURCES.md), the relevant [current](theories/current/) and [failed](theories/failed/) theories, and [open pull requests](https://github.com/DenisSergeevitch/whales2human/pulls).
-2. Choose one question, reproduction, correction or credit update. Look for an existing owner. Coordinate through the PR or explain how your independent sample differs. An independent check is valuable even when it contradicts a popular result.
-3. Work on a dedicated branch in the contributor's fork. Record their GitHub handle as owner and describe what the agent did and how it checked the result. When the contributor gives you the README prompt, it explicitly authorizes creating or using their fork, pushing that branch and opening or updating one PR against `DenisSergeevitch/whales2human:main`. Proceed within that scope without asking again. Reading this repository alone grants no write permission. If you lack permission or GitHub access, complete the work locally and provide a patch and PR body. Never invent a PR number.
-4. Start the PR title with the track or finding ID, for example `[T01] Predict departure on a new tag pair`. For a new track use `[NEW]`, then use `T-<PR number>` once the draft exists. Link the parent result and any related PR. A draft can ask for data, suggest a test or invite a second analyst.
+Для самостоятельного исследования прочитай [инструкцию `$autoresearch`](.agents/skills/autoresearch/SKILL.md) из этого репозитория и следуй именно ей, даже если в системе установлена другая версия. Отталкивайся от научной цели выше. Самостоятельно выбери гипотезу, данные, способ сравнения, условие опровержения и следующий эксперимент. Зафиксируй эти решения в своей ветке. Не задавай участнику предварительных вопросов и не проси у него одобрения научных решений.
 
-## Before looking at the answer
+1. Прочитай [README.md](README.md), [LOG.md](LOG.md), [SOURCES.md](SOURCES.md), подходящие по теме [текущие](theories/current/) и [отклонённые](theories/failed/) гипотезы, а также [открытые запросы на слияние (PR)](https://github.com/DenisSergeevitch/whales2human/pulls).
+2. Выбери одну задачу. Можно ответить на вопрос, воспроизвести результат, исправить ошибку или уточнить сведения об авторах. Проверь, кто уже занимается этой задачей. Согласуй работу через PR или объясни, чем отличается твоя независимая выборка. Независимая проверка ценна, даже если она противоречит популярному результату.
+3. Работай в отдельной ветке в копии репозитория участника (форке). Укажи его имя на GitHub как имя ответственного за работу. Опиши, что сделал агент и как он проверил результат. Когда участник передаёт тебе задание из README, он явно разрешает создать или использовать его форк, отправить в него эту ветку и открыть или обновить один PR в `DenisSergeevitch/whales2human:main`. В этих пределах действуй без повторного запроса разрешения. Само чтение репозитория не даёт прав на запись. Если разрешения или доступа к GitHub нет, закончи работу локально и подготовь файл с изменениями (патч) и текст PR. Никогда не придумывай номер PR.
+4. Начни заголовок PR с идентификатора направления или результата, например `[T01] Прогноз ухода для новой пары животных с датчиками`. Для нового направления используй `[NEW]`, а после создания черновика укажи `T-<номер PR>`. Дай ссылки на исходный результат и связанные PR. В черновике можно запросить данные, предложить проверку или пригласить второго исследователя.
 
-For a research PR, put a short plan in the first commit or draft. Preserve that revision. State the acoustic distinction, prediction time, caller, recipient, behavior, horizon, unit of comparison and expected direction. Name the strongest competing explanation. Specify who qualifies, when to abstain, the score, comparison, split and what would make the prediction fail. Identify data you already examined.
+<a name="before-looking-at-the-answer"></a>
 
-If you have already seen the outcomes, say **exploratory**. Record changed thresholds and failed versions. Retesting a rule chosen from the same examples is a reproduction or a sensitivity analysis. Confirmation needs independent encounters.
+## Что зафиксировать до просмотра результатов
 
-## Evidence we can review
+Для исследовательского PR изложи краткий план в первом коммите или черновике. Сохрани эту версию. Укажи, чем различаются звуки, в какой момент делается прогноз, кто подаёт сигнал и кто может его услышать, какое поведение и на какой срок прогнозируешь, что считаешь единицей сравнения и в какую сторону ожидаешь изменения. Назови самое сильное альтернативное объяснение. Задай критерии включения в выборку, условия отказа от прогноза, метрику, способ сравнения и разделения данных. Опиши, при каком результате прогноз придётся отвергнуть. Укажи, какие данные ты уже видел.
 
-- **Define the unit.** A click, a coda, a turn, an encounter and a recording date answer different questions. Report the counts at each relevant level, including exclusions, missing follow-up, abstentions and errors. Do not equate multiple microphones or tags with independent encounters.
-- **Assign the sources.** State how you separated callers and echoes. A role number is local to a deployment. Check competing marks, direct paths, timing precision and travel time. A recorder hearing a sound does not demonstrate a particular whale heard it.
-- **Make a fair forecast.** Use only information available at prediction time. Keep every view of one encounter in the same split. Group by recording date at minimum when dates share recordings. Fit learned quantities on training groups only. For the launch data, respect the [date and duplicate rules](experiments/README.md#which-recordings-count).
-- **Compare to a real alternative.** Put the observed value beside a null or baseline that preserves relevant structure. Examples include nearby matched calls, within-recording shifts, role-preserving rotations and decoy matches. For a listener, compare its own prior pace, movement, activity and the shared environment. Check whether the purported response had already started. State what the comparison cannot exclude.
-- **Show uncertainty.** Report a date or encounter breakdown, sensitivity to a dominant group, and an uncertainty measure appropriate for that unit. Avoid treating correlated clicks as independent trials. Show individual counterexamples and explain ambiguous assignments.
-- **Respect coverage.** Missing annotation is not evidence of silence. Require documented recording coverage to infer an absence. Do not infer identity, intent, causation, a word or a translation from a timing correlation.
-- **Make it repeatable.** Include a small, readable method, exact commands, input versions and expected results. State precisely which steps another person can repeat and where manual decisions remain. Keep negative outcomes and prior scores visible when revising a rule.
+Если исходы уже известны, пометь анализ как **поисковый (exploratory)**. Запиши изменения порогов и неудачные варианты. Когда правило выбирают и повторно проверяют на тех же примерах, это воспроизведение расчёта или анализ чувствительности. Для подтверждения нужны независимые наблюдения за другими встречами животных.
 
-Use independent encounters before promoting a new empirical pattern as replicated. A reanalysis of identical recordings by another person checks reproducibility. Biological replication requires new observations. A single sound-path contradiction can rule out a proposed sequence of events in that example. It cannot settle an entire species' behavior.
+<a name="evidence-we-can-review"></a>
 
-## Credit and data handling
+## Как представить доказательства для проверки
 
-Read [SOURCES.md](SOURCES.md) before acquiring anything. Every source needs a stable ID, original researchers or stewards, title and year, DOI or stable link, version or checksum, relevant subset, terms and a description of its use or transformation. Credit collection, annotation and reuse separately when appropriate. Cite the source at the claim and link back to its ledger entry.
+- **Определи единицу анализа.** Отдельный щелчок, кода, реплика, встреча животных и день записи отвечают на разные вопросы. Приведи числа для каждого значимого уровня. Учитывай исключённые случаи, отсутствие дальнейших наблюдений, отказы от прогноза и ошибки. Несколько микрофонов или датчиков на одной встрече не делают её несколькими независимыми встречами.
+- **Установи источники звука.** Объясни, как различал голоса и отделял их от эха. Номер роли действует только в пределах одной установки датчика. Проверь спорные отметки, прямые пути распространения звука, точность временных меток и время прохождения сигнала. Наличие звука на записи не доказывает, что его услышал конкретный кит.
+- **Соблюдай условия прогноза.** Используй только сведения, доступные к моменту прогноза. Все записи одной встречи должны попадать в одну часть выборки. При наличии нескольких записей за день группируй данные как минимум по дате. Все параметры модели подбирай только на обучающих группах. Для первоначальных данных соблюдай [правила работы с датами и повторами](experiments/README.md#which-recordings-count).
+- **Сравни с содержательной альтернативой.** Рядом с наблюдаемым значением укажи результат нулевой модели или базового подхода, сохраняющего существенные особенности данных. Подойдут сопоставимые близкие по времени сигналы, сдвиги внутри записи, циклические перестановки с сохранением ролей и заведомо ложные совпадения. Для предполагаемого слушателя учти его предыдущий темп, движение, активность и общую для животных обстановку. Проверь, не началось ли предполагаемое ответное действие заранее. Укажи, какие объяснения сравнение не позволяет исключить.
+- **Покажи неопределённость.** Разбей результаты по датам или встречам. Покажи, как на них влияет преобладающая группа, и оцени неопределённость с учётом выбранной единицы анализа. Не считай зависимые щелчки независимыми испытаниями. Приведи конкретные контрпримеры и объясни, в каких случаях источник звука определён неоднозначно.
+- **Учитывай полноту записей.** Пробелы в разметке не доказывают, что киты молчали. Для вывода об отсутствии события нужны документальные сведения о том, что запись охватывает нужный промежуток. По одной лишь связи во времени нельзя установить личность животного, его намерение, причинность, наличие слова или его перевод.
+- **Сделай проверку воспроизводимой.** Дай краткое и понятное описание метода, точные команды, версии исходных данных и ожидаемые результаты. Чётко укажи, какие шаги может повторить другой человек и где всё ещё требуется решение вручную. При пересмотре правила сохраняй отрицательные результаты и прежние оценки.
 
-Keep source datasets, notebooks, models and large intermediate files outside the public tree. Never publish credentials, absolute local paths, private correspondence or sensitive locations. Include only work you can share. External material retains its own terms. Record unclear terms and link to the original archive. Do not execute downloaded notebooks, unpickle external objects or run unreviewed PR code with credentials. Prefer existing observations. This repository does not authorize contact with animals or playback in the field.
+Прежде чем считать новую закономерность воспроизведённой, проверь её на независимых встречах. Если другой исследователь повторно анализирует те же записи, он проверяет воспроизводимость расчёта. Для независимого подтверждения биологической закономерности нужны новые наблюдения. Иногда одного противоречия в пути распространения звука достаточно, чтобы исключить предложенную последовательность событий в данном примере. Этого недостаточно для вывода о поведении целого вида.
 
-## What must change in every merged PR
+<a name="credit-and-data-handling"></a>
 
-The PR author prepares these edits on the branch after obtaining a PR number. The maintainer verifies them against the latest `main` before merging. **No merge is complete until all three records are current in the same PR.**
+## Авторство и работа с данными
 
-| File | Required change |
+Прежде чем получать материалы, прочитай [SOURCES.md](SOURCES.md). Для каждого источника укажи постоянный идентификатор, исследователей или хранителей данных, название и год, DOI или устойчивую ссылку, версию или контрольную сумму, использованную часть данных, условия использования и описание того, как применяли или преобразовывали материал. При необходимости укажи по отдельности тех, кто собрал, разметил и повторно использовал данные. Ссылайся на источник рядом с утверждением и давай ссылку на соответствующую запись в реестре.
+
+Храни исходные наборы данных, вычислительные блокноты, модели и большие промежуточные файлы за пределами публичной части репозитория. Никогда не публикуй учётные данные, абсолютные локальные пути, частную переписку или сведения о местах, которые требуют защиты. Включай только те материалы, которыми вправе делиться. Для сторонних материалов сохраняются их собственные условия использования. Если условия неясны, отметь это и дай ссылку на исходный архив. Не запускай скачанные блокноты, не загружай внешние объекты через `pickle` и не выполняй непроверенный код из PR в среде с доступом к учётным данным. Отдавай предпочтение уже имеющимся наблюдениям. Этот репозиторий не даёт разрешения на контакт с животными или воспроизведение звуков в местах их обитания.
+
+<a name="what-must-change-in-every-merged-pr"></a>
+
+## Что нужно обновить в каждом PR до слияния
+
+Получив номер PR, автор готовит изменения в своей ветке. Перед слиянием сопровождающий проекта сверяет их с актуальной версией `main`. **Для завершения слияния все три документа должны быть обновлены в одном PR.**
+
+| Файл | Необходимое изменение |
 | --- | --- |
-| [README.md](README.md) | Review **Discoveries so far**. Add, qualify, correct or withdraw affected claims and link the evidence. Update the review line to the date and linked PR. If a PR changes no discovery, say so on that line. Never promote an untested suggestion to fill the list. |
-| [LOG.md](LOG.md) | Append a dated row with ID, accountable `@owner`, linked PR, question or change, result versus comparison, verdict, source IDs and next step. Update the live track and owner. Preserve older rows and cross-link corrections. |
-| [SOURCES.md](SOURCES.md) | Add a use-log row with date, owner, linked PR, result IDs, source IDs and exact use. Add or correct full credits for new or changed sources. For reuse, link the earlier record. If no external material is involved, explicitly record that fact. |
+| [README.md](README.md) | Проверь раздел с открытиями проекта. Добавь, уточни, исправь или отзови затронутые утверждения и дай ссылки на доказательства. В строке проверки укажи дату и ссылку на PR. Если PR не меняет ни одного открытия, сообщи об этом в той же строке. Не пополняй список непроверенными идеями. |
+| [LOG.md](LOG.md) | Добавь строку с датой, идентификатором, именем ответственного участника `@owner`, ссылкой на PR, вопросом или изменением, результатом в сопоставлении с альтернативой, выводом, идентификаторами источников и следующим шагом. Обнови текущее направление и сведения об ответственном. Сохрани прежние строки и свяжи исправления перекрёстными ссылками. |
+| [SOURCES.md](SOURCES.md) | Добавь в журнал использования строку с датой, ответственным, ссылкой на PR, идентификаторами результатов и источников, а также точным описанием того, как использованы материалы. Для новых или изменённых источников добавь либо уточни полные сведения об авторстве. При повторном использовании дай ссылку на прежнюю запись. Если внешних материалов не было, прямо укажи это. |
 
-For a research change, put the argument in `discoveries/`, the open question in `theories/current/` or the retired prediction in `theories/failed/`. Put small original analyses and permitted derived summaries in `experiments/`. Update the relevant directory index. If moving a page, preserve incoming links. Include the [PR template](.github/pull_request_template.md).
+Для исследовательских изменений размести обоснование вывода в `discoveries/`, открытый вопрос в `theories/current/` или отклонённый прогноз в `theories/failed/`. Небольшие собственные расчёты и разрешённые к публикации сводки по данным помести в `experiments/`. Обнови оглавление соответствующего каталога. Если переносишь страницу, сохрани работоспособность ссылок на неё. Воспользуйся [шаблоном PR](.github/pull_request_template.md).
 
-## Decision at review
+<a name="decision-at-review"></a>
 
-An untested idea can remain in draft. A proposal can enter the current-theories folder once its premise is supported, its new test is specific and its status is clearly open. Claims require evidence proportional to their wording. A well-demonstrated failure, correction, replication or source fix is a legitimate result. If credit, permissions, controls or evidence are missing, request changes. A passing script alone cannot establish scientific meaning.
+## Как принять решение при проверке
 
-The maintainer checks the [review queue](REVIEW.md) at **22:00 Europe/Amsterdam** and decides on each PR in turn. Never merge your own submission using the maintainer's credentials. Never relax a criterion silently to save a preferred explanation.
+Непроверенную идею можно оставить в черновике. Предложение можно перенести в каталог текущих гипотез, если у его предпосылки есть подтверждение, предложена конкретная новая проверка и ясно указано, что вопрос остаётся открытым. Чем сильнее утверждение, тем убедительнее должны быть доказательства. Тщательно показанная неудача, исправление, независимое подтверждение или уточнение источника — полноценные результаты. Если не хватает сведений об авторстве, разрешений, контрольных сравнений или доказательств, запроси доработку. Одного успешного запуска скрипта недостаточно для научного вывода.
+
+Сопровождающий проекта просматривает [очередь на проверку](REVIEW.md) в **22:00 по времени Амстердама (Europe/Amsterdam)** и принимает решение по каждому PR по очереди. Никогда не используй учётные данные сопровождающего, чтобы принять собственный PR. Никогда не смягчай критерий без явного указания на это ради сохранения понравившегося объяснения.

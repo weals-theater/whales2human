@@ -1,12 +1,12 @@
-# Failed theories and what survived
+# Какие гипотезы не подтвердились и что удалось выяснить
 
-A failed prediction rules out a particular explanation under particular conditions. A new sensor, a new population or a different prediction time may open a better test. Record how it differs.
+Неудачный прогноз позволяет исключить конкретное объяснение в тех условиях, где его проверяли. Другой датчик, другая популяция или иной момент прогноза могут дать возможность провести более убедительную проверку. Укажите, чем она будет отличаться от прежней.
 
-| Claim we set aside | What defeated it | What to preserve |
+| От какой гипотезы отказались | Почему | Что учесть в будущем |
 | --- | --- | --- |
-| [F01 · A fast repeat brings the other whale in](rapid-invitation.md) | Similar break rates after ordinary clicks. One apparent reply reached another buoy before the proposed cue. | Verify arrival order and compare the other whale's own pace. |
-| [F02 · A change of call initiates a dive](descent-command.md) | In two compelling examples the listener had already tilted downward. | Look for earlier cues and measure posture as well as depth. |
-| [F03 · Exactly one click remains](one-click-left.md) | In the Pacific many sequences ended on the long gap itself. | The weaker forecast of zero to two more clicks transferred better. |
-| [F04 · Coda type and dive state replicate](dive-state.md) | The six later dates missed the prespecified significance threshold. | Keep the failed test visible and seek independent encounters. |
+| [F01 · Быстрый повтор щелчка побуждает другого кита вступить](rapid-invitation.md) | После обычных щелчков ритм сбивался примерно так же часто. Один из буёв зафиксировал предполагаемый ответ раньше самого сигнала. | Проверять порядок прихода звуков и сравнивать прогноз с собственным темпом второго кита. |
+| [F02 · Смена ритма запускает погружение](descent-command.md) | В двух убедительных на первый взгляд примерах предполагаемый слушатель уже начал наклоняться головой вниз. | Искать более ранние сигналы и измерять как глубину, так и положение тела. |
+| [F03 · Остался ровно один щелчок](one-click-left.md) | В Тихом океане многие серии заканчивались щелчком сразу после длинной паузы. | Менее строгий прогноз «осталось от нуля до двух щелчков» лучше сработал на других записях. |
+| [F04 · Связь типа коды с фазой погружения воспроизводится](dive-state.md) | На записях за шесть более поздних дат результат не достиг заранее заданного порога статистической значимости. | Сохранить результат неудачной проверки и искать независимые записи встреч. |
 
-[Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
+[Открытые вопросы](../current/) · [Журнал экспериментов](../../LOG.md) · [Данные и их авторы](../../SOURCES.md)
