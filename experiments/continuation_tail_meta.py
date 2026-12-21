@@ -52,6 +52,39 @@ def workbook(root):
     return recs
 
 
+def alias_check(recs, rows, ws, out):
+    short='sw061b00'
+    names={'sw061b002','sw061b003','sw061b004'}
+    subset=[m for m in rows.values() if m.rec in names]
+    edges=[(m,z) for m in subset if len(m.gaps)>=2 for z in recs[short]
+           if abs(z[1]-m.start/1e9)<=.001 and z[3]==len(m.gaps)+1 and
+           all(x is not None and abs(float(x)-g/1e9)<=.001 for x,g in zip(z[4:],m.gaps[:2]))]
+    d1=Counter(m.line for m,z in edges)
+    d2=Counter(z[0] for m,z in edges)
+    link={m.line:z for m,z in edges if d1[m.line]==d2[z[0]]==1}
+    result=[]
+    for w in ws:
+        if w['rec'] not in names:
+            continue
+        a,b=rows[int(w['A'])],rows[int(w['B'])]
+        aa,bb=link.get(a.line),link.get(b.line)
+        mapped=bool(aa and bb and aa[2]==a.role and bb[2]==b.role)
+        t,h=float(w['t']),float(w['h'])
+        projected=[z for i,z in link.items() if rows[i].rec==w['rec']]
+        result.append(dict(A=a.line,rec=a.rec,y=w['y'],included=w['included'],
+                           roles_agree=int(mapped),
+                           pooled_later=int(any(z[1]>=h for z in recs[short])),
+                           projected_later=int(any(z[1]>=h for z in projected)),
+                           projected_y=int(any(t<z[1]<=h and z[2]==b.role
+                                               for z in projected)) if mapped else 'NA'))
+    print('S01 alias rows, workbook rows, mutual links, same role',len(subset),len(recs[short]),
+          len(link),sum(rows[i].role==z[2] for i,z in link.items()))
+    print('included, pooled_later, projected_later, y, projected_y',
+          Counter((r['included'],r['pooled_later'],r['projected_later'],r['y'],
+                   r['projected_y']) for r in result))
+    write(out,'alias_check',result)
+
+
 def main(root,out):
     valid=sensors(root,out)
     recs=workbook(root)
@@ -81,6 +114,7 @@ def main(root,out):
                      S81A_A=aa[0] if aa else '',roles_agree=int(mapped),
                      S81A_y=y2,S81A_later=later,other_REC=' '.join(map(str,other))))
     write(out,'metadata',result)
+    alias_check(recs,rows,read(out/'windows.csv'),out)
     print('workbook recs and rows',len(recs),sum(map(len,recs.values())))
     print('included, y, S81A_y, S81A_later, other_REC, pressure_finite')
     print(Counter((r['included'],r['y'],r['S81A_y'],r['S81A_later'],
