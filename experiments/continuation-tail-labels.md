@@ -31,3 +31,14 @@ B role in the ten seconds on that REC, using S01 t and h. Check how many
 of the 62 would meet the later-mark gate in the workbook. Inspect same-tag
 other-REC starts separately with no cross-REC continuation inference.
 This is exploratory, the original 528 windows and endpoints stay fixed.
+
+## Short recording name, post hoc
+
+The strict S81A pass matched both roles for 290/528. The workbook uses
+sw061b00 where S01 has three distinct REC. Keep the failed exact-name
+links visible. As a diagnostic, restrict to that alias, use time, count
+and two gaps as above, require unique links in both directions, check
+roles separately, and project each workbook row only to the REC of
+its linked S01 row. Compare the later-mark test on the pooled name
+and the projected REC. This is a linkage check conditional on S01,
+never evidence of continuous review or an extension of a recording.
