@@ -1333,6 +1333,52 @@ python3 -I experiments/continuation_s05_labels.py "$D"
 
 Expect 466 development opportunities: 192/243 continuations after a match vs 180/223 after a mismatch, with a stratified difference of −0.0512. The mean leave-one-date-out gain is −0.00583 bits (2/5 dates positive). Placebo subset 243: real +0.01229 vs placebo +0.01009. The `omit-date refit` lines drop each scored date from the data and rerun leave-one-date-out: primary −0.00438 without 2015-03-02 (3/4 positive) and −0.00413 to −0.00867 without any other date; placebo subset without 2015-03-02 real −0.01456, placebo −0.04717. The earlier version printed `omit-one` values (−0.00065 without 2015-03-02) that only removed that date's test score while keeping it in training. With `--transfer`, S05 gives 856 opportunities (339/515 vs 202/341), gain −0.00073 bits, pooled difference +0.0659 and a risk difference stratified by segment (`Recording`) of +0.0332. The earlier version of the script stratified S05 by its single date, so its `MH risk difference` line printed the pooled +0.0659; the +0.033 by segment on the result page was not reproduced by the documented command until this correction. The later S01 dates give 116 (68/74 vs 36/42), gain −0.00233. Post hoc, after review: no source documents exhaustive annotation of B, so `coverage bounds` lines treat `y = 0` as unknown. Development: unknown 51 + 43, stratified −0.0512 if unannotated = silent, worst-case bounds −0.2287 to +0.1775, sign reversed by a 6.2 % relative annotation shortfall in the match arm. S05 by segment: +0.0332, bounds −0.3539 to +0.3870, 5.2 %. Later dates: +0.0458, bounds −0.0990 to +0.1448, 8.9 %. With `--count-only`: development −0.0430, −0.2260 to +0.1830, 5.3 %. The frozen-rule numbers above assume unannotated = silent. `--details` prints one `op` line per opportunity: date, recording, row of A's coda (with the header), match, placebo match and whether B continued. A separate SQLite recount reproduced all 466 development rows and both transfer tables. No manual steps. **Correction after the plan (review):** S05 `SegmentWhale` labels are overlap order, not callers ([#159](https://github.com/DenisSergeevitch/whales2human/pull/159), [#149](https://github.com/DenisSergeevitch/whales2human/pull/149), [#167](https://github.com/DenisSergeevitch/whales2human/pull/167)). In all 856 S05 opportunities B is label 2 or higher and its coda overlapped (or, in one case, tied at 1 ns with) an earlier coda; A is label 1 in 855. The S05 lines (339/515 vs 202/341, +0.0659, +0.0332, −0.3539 to +0.3870, −0.00073 bits) therefore do not measure continuation and are withdrawn as recipient evidence. The command still prints them; read them as an annotation check only. The post hoc `continuation_s05_labels.py` line should read `n 856`, `B label >= 2` 856, `A label 1` 855 and 856 with B starting while an earlier coda was active (1 ns ties). See [Why S05 was withdrawn](../theories/failed/matched-reply.md#why-s05-was-withdrawn-correction-after-the-plan).
 
+### Last-start rule
+
+[Denominator audit](../theories/failed/continuation-tail.md) ·
+[Plan](continuation-tail-plan.md). Use an external data directory D and
+fresh output directory O. Follow [S01](#start-with-one-file), then obtain
+[S19A](../SOURCES.md#s19a-retagged-deployment) at aab40e2 as
+`$D/S14/dswp-2014-2016-retagged-maor-2025.csv`. Python 3.12.16, standard
+library for the main audit. The input hashes are checked before analysis.
+The supplied recipient indices are the inferred clip locations and planned
+jobs, with no need to fetch audio.
+
+```sh
+O="$(mktemp -d)/tables"
+python3 -IB experiments/continuation.py "$D" --details
+python3 -IB experiments/test_continuation_tail.py
+python3 -IB experiments/continuation_tail.py "$D" "$O"
+python3 -IB experiments/continuation_tail_labels.py "$D" "$O"
+```
+
+Expect 466 parent rows and 62 excluded, 31 with B already marked.
+Inspect windows.csv, recordings.csv, segments.csv, missing_evidence.csv
+and counterexamples.csv. A zero in a documented-failure column means no
+documented failure, never proof of good coverage. A and B are source line
+numbers including the header. Time columns are seconds. Segments partition
+each (t,h] by boundaries of the half-open diagnostic clips. IDs describe
+the interior of each piece. Full coverage checks the right endpoint too.
+The two scenarios for clips use separate unions. In bounds.csv, differences
+are percentage points. In frontier.csv each arm is ordered by absolute
+MH contribution. Hold other outcomes at their marked minima and vary k in
+one arm. paired.csv gives both denominators on every clock, rule and shift.
+The nearest clock gives 22 windows and 32/51 strict matches on each side.
+
+For the additional check, put the seven development-tag MAT files in
+`$D/S06` as in [dive forecasts](#dive-forecasts) and the
+[S81A workbook](../SOURCES.md#s81a-april-annotations) in
+`$D/S81A/Shane_Annotations.xlsx`. Tested with SciPy 1.17.0, NumPy 2.3.5,
+openpyxl 3.1.5. The workbook is read as values.
+
+```sh
+python3 -IB experiments/continuation_tail_meta.py "$D" "$O"
+```
+
+Expect 290 exact-name mapped opportunities and 820 mutually unique links
+for the abbreviated name. Eight rows change gate status under pooling.
+Re-running this check does not change any primary endpoint.
+
 ## Sparring tempo
 
 [T-137](../theories/failed/sparring-tempo.md) · [Plan and calibration](sparring-tempo-plan.md).
