@@ -1,0 +1,11 @@
+# Двенадцать проверок движения и кормовых серий
+
+Для локального запуска нужна версия Python 3.11+ с NumPy и SciPy. Проверено на 3.14.6, 2.5.5 и 1.18.1. Из этой папки выполните `python3 -IB screen.py "$D"`. Внешний каталог D должен содержать следующие файлы.
+
+- `S19A/retag.csv` и `S06/sw*mat` по [инструкции №670](https://github.com/weals-theater/whales2human/blob/bd830f905c4c282932ea811c5a4abfd648bc41c7/experiments/README.md#order-of-two-angular-paths). Скопируйте [перечень SHA](https://github.com/DenisSergeevitch/whales2human/blob/9fd51e07215717dc339d3bd649c5a0ab28373ac2/experiments/translator/sensors.sha256) в `experiments/translator/sensors.sha256` внутри D.
+- `data/manifest.csv`, `data/dswp/buzz_events.csv` и `data/ceti2024/buzz_features.csv` по [инструкции №682](https://github.com/weals-theater/whales2human/blob/240ade32d6d5112c4be8a3a67057ee0ea5889187/experiments/README.md#depth-steps-after-a-ramp).
+- Авторы и условия использования указаны в [S06](https://github.com/DenisSergeevitch/whales2human/blob/9fd51e07215717dc339d3bd649c5a0ab28373ac2/SOURCES.md#s06-depth-and-posture), [S19A](https://github.com/DenisSergeevitch/whales2human/blob/9fd51e07215717dc339d3bd649c5a0ab28373ac2/SOURCES.md#s19a-retagged-deployment) и [S682D](https://github.com/weals-theater/whales2human/blob/240ade32d6d5112c4be8a3a67057ee0ea5889187/SOURCES.md#s682d-buzz-depth). Все показатели получены из этих данных. Разметка Focal не доказывает, что конкретная особь слышала звук.
+
+Программа использует [правила](protocol.md), проверяет контрольные суммы и двумя способами рассчитывает коэффициенты. Она выводит текст [первичной таблицы](results.tsv). Для прогноза по четырём меткам выдержан момент начала будущего окна. Каждый случай оценён на исключённой дате. Ошибки измеряются в долях, радианах или изменениях скорости за секунду в зависимости от вопроса. Для двух бинарных исходов применяется оценка Брайера. Меньше значит лучше.
+
+При отборе кормовых серий все три строки должны иметь заполненные поля кинематики. Это ограничение исходной разведочной выборки использует доступность будущих наблюдений. Данные о движении из будущего не входят в прогноз. В [№744](https://github.com/DenisSergeevitch/whales2human/pull/744) ограничение снято для вопроса об изменении числа щелчков. Малый первоначальный выигрыш исчез. В таблице сохранена первая оценка.
