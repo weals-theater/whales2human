@@ -218,6 +218,23 @@ def coverage(recs, windows, root, out):
                 summary[k+'_edge']=sum(r[k+'_ends']>0 for r in subset)
             totals.append(summary)
     write(out,'coverage',totals)
+    # One request per REC and target role. Keep the operator key from raters.
+    requests=[]
+    for (rec,role), rows in sorted(pair.group([w for w in windows if not w['y']],
+                                             lambda w:(w['rec'],w['role_B'])).items()):
+        for a,b in union([(w['t'],w['h']) for w in rows]):
+            targets=[w for w in rows if a<=w['t'] and w['h']<=b]
+            requests.append(dict(rec=rec,target_role=role,after_s=a,through_s=b,
+                                 parent_A=' '.join(str(w['A']) for w in targets if w['included']),
+                                 tail_A=' '.join(str(w['A']) for w in targets if not w['included']),
+                                 sample_clock='missing',dropout_log='missing',audio_end='missing',
+                                 validated_quality='missing',review_B='missing',source_map='missing'))
+    write(out,'missing_evidence',requests)
+    examples={81:'early mark at last start',145:'indexed clips only partial',181:'nominal clips only partial',
+              629:'no marked start inside',962:'inside proposed review',1852:'very short marked latency',
+              2448:'paired labels merge',2554:'timing and count agree but gaps differ',
+              3179:'release flag inside',3229:'after release flag',3520:'single flip, role link fails'}
+    write(out,'counterexamples',[dict(reason=examples[w['A']],**w) for w in windows if w['A'] in examples])
 
 
 def cohorts(ws):
@@ -329,10 +346,10 @@ def bounds(ws,out):
     write(out,'mix',mix)
 
 
-def brackets(marks,ws,outer=False):
+def brackets(clean,ws,outer=False):
     links=defaultdict(list)
     used=set()
-    for a,b in pair.anchors(marks,pair.crowded(marks)):
+    for a,b in clean:
         used.update((a.line,b.line))
         if b.tag[2:] in parent.DEV:
             a,b=b,a
@@ -374,8 +391,9 @@ def compare_pairs(marks,ws,out):
     rows={m.line:m for m in marks}
     recs=pair.group([m for m in marks if m.valid and len(m.gaps)>=2], lambda m:m.rec)
     windows,metrics,details=[],[],[]
+    clean=pair.anchors(marks,pair.crowded(marks))
     for outer in [False,True]:
-        bs,used=brackets(marks,ws,outer)
+        bs,used=brackets(clean,ws,outer)
         windows.extend(bs)
         for sample in ('all','unmarked'):
             bundle=pair.group([z for z in bs if sample=='all' or not z['y']],lambda z:(z['rec'],z['second']))
@@ -396,7 +414,7 @@ def compare_pairs(marks,ws,out):
                     p={x:t for x,t in pp1.items() if not drop or x.line not in used}
                     q={x:t for x,t in qq1.items() if not drop or x.line not in used}
                     for strict in (True,False):
-                        meta=dict(clock=z['clock'],sample=sample,rec=rec,second=other,
+                        meta=dict(clock=seq[0]['clock'],sample=sample,rec=rec,second=other,
                                   omit_clean=int(drop),rule='strict' if strict else 'time_count')
                         for shift in range(-10,11):
                             hits,ambiguous=links(p,q,strict,shift)
