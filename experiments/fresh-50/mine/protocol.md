@@ -1,0 +1,12 @@
+# Twelve exploratory comparisons
+
+Freeze before screening. One sign per final cue, a positive partial slope expected in each case.
+Use linear ridge on training-standardized features with penalty 1 on slopes, squared loss for binary labels with predictions clipped, absolute error otherwise. Require positive mean slope, a reduction in equal-group error against history and a within-group half-rotation of the last cue, and improvement against history on deleting each evaluation group. Wrong sign or no history gain fails. Other misses remain open. Rotation is a diagnostic, not a usable predictor.
+
+## Movement
+
+Use S19A other-role calls with four marks, gaps of at least 10 ms, no wearer start in the preceding second through mark four and one earlier completed four-mark wearer prefix starting within 60 seconds of A. Use the latest such prefix. Evaluate each S06 tag date left out. Features are prior wearer log tempo, time since wearer start, and depth, changes, pitch, roll, bearing and target summaries from the preceding six seconds. Start labels one sensor tick after A mark four. Compare the sum of three gaps in A and B by absolute log ratio. Use that distance to predict absolute angular displacement from B's earlier heading and absolute pitch difference at B's next onset within eight seconds, also the magnitude of the six-second depth extrapolation error using one second of past speed. Smaller angular errors indicate a closer return. The pitch target conditions on B starting. For lag use the fraction of five intervals where sine pitch agrees better with the sign of upward velocity one second later than simultaneously, rewarding agreement and scoring a tie zero. For course count crossings outside a three-degree band. For roll use the largest one-second share of total absolute roll travel. Use log gap contrasts as specified in ideas.tsv.
+
+## Feeding
+
+Fit only DSWP and transfer unchanged to sw17_196a. Use consecutive pairs within dives, both with at least ten marks and strictly increasing times. History includes current order, log duration and median gap, log count except when testing count, and current analogue of target unless itself the cue. Average by dive. For longest run allow ±10% of the median gap. Use negative relative terminal median for a negative association with restart ratio. Use earliest fastest four-gap window, location of its beginning relative to duration. For abrupt tail use Brier loss. Use no cross-whale interpretation for feeding tests.
