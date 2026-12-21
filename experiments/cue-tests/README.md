@@ -30,6 +30,25 @@ a return happens. The test records include previously studied dates.
   two of the measured gaps might help merely because those gaps
   also help define the error being predicted.
 
+### Follow-up on the four selected comparisons
+
+The [original screen and correction](https://github.com/weals-theater/whales2human/tree/97639483678c911d4da0b50276bd02feb87e31c3/experiments/cue-tests)
+remain unchanged in all.tsv. The follow-up does not turn any of these
+comparisons into a confirmed listener prediction. All four were tested
+again with stronger alternatives. Lower losses are better.
+
+| Cue | Additional check | Disposition |
+| --- | --- | --- |
+| fourth-cross | Brier .078300 to .072879 on S19A. Loss rose on both May dates, each with just one event where two were required. | Open |
+| island-splice | Brier .130862 to .133352 after controlling for the preceding label history. | Retire |
+| minority-call | A .35% gain reversed without 1 May. Exact prefix frequencies won on later dates. | Open |
+| scale-overlap | Matched median absolute error .101020 vs .133542 in Dominica and .143207 vs .158789 in the Pacific. | Retire |
+
+That leaves 41 failed and nine unresolved out of 50. These questions
+include related outcomes with distinct predictors. In particular 45
+and 48 share a target, and 26 and 27 predict complementary outcomes
+with different gap selections. They are dependent comparisons.
+
 ## Date correction
 
 The [first pass](initial-crossing.tsv) recognized only slashes in
@@ -69,7 +88,7 @@ python3 -IB screen.py "$D" "$A" > "$A/rebuilt.tsv" 2> "$A/dates.log"
 diff -u all.tsv "$A/rebuilt.tsv"
 ```
 
-Dates.log gives counts before and after the two-case floor per day,
+`dates.log` gives counts before and after the two-case floor per day,
 then question, archive, date, n, baseline loss, added loss, rotation
 loss, constant loss and standardized slope. The constant is trained
 on the other dates or archive. Cases are weighted within dates. A
