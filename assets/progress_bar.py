@@ -8,6 +8,8 @@ Standard library only. From the repository root:
 It writes assets/translation-progress.png and rewrites the two generated
 blocks in README.md (the cover and the stage table). Edit progress.json,
 never the image or those blocks. AGENTS.md says when a level may change.
+In this fork progress.ru.json supplies the Russian text. Levels and the
+current stage still come from progress.json.
 
 {retired} in a note or status becomes the number of rows in the failed
 theories table, rounded down to the nearest ten.
@@ -21,6 +23,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 DATA = HERE / "progress.json"
+RUSSIAN = HERE / "progress.ru.json"
 PNG = HERE / "translation-progress.png"
 README = ROOT / "README.md"
 FAILED = ROOT / "theories" / "failed" / "README.md"
@@ -103,6 +106,31 @@ GLYPHS = {
     "(": "..X|.X.|X..|X..|X..|.X.|..X",
     ")": "X..|.X.|..X|..X|..X|.X.|X..",
 }
+GLYPHS.update({ru: GLYPHS[en] for ru, en in zip("АВЕКМНОРСТХ", "ABEKMHOPCTX")})
+GLYPHS.update({
+    "Б": "XXXXX|X....|X....|XXXX.|X...X|X...X|XXXX.",
+    "Г": "XXXXX|X....|X....|X....|X....|X....|X....",
+    "Д": "..XXX.|..X.X.|..X.X.|..X.X.|.X..X.|XXXXXX|X....X",
+    "Ё": ".X.X.|.....|XXXXX|X....|XXXX.|X....|XXXXX",
+    "Ж": "X..X..X|X..X..X|.X.X.X.|..XXX..|.X.X.X.|X..X..X|X..X..X",
+    "З": ".XXX.|X...X|....X|..XX.|....X|X...X|.XXX.",
+    "И": "X...X|X...X|X..XX|X.X.X|XX..X|X...X|X...X",
+    "Й": ".XXX.|.....|X...X|X..XX|X.X.X|XX..X|X...X",
+    "Л": "..XXX|.X..X|.X..X|.X..X|.X..X|.X..X|X...X",
+    "П": "XXXXX|X...X|X...X|X...X|X...X|X...X|X...X",
+    "У": "X...X|X...X|X...X|.XXXX|....X|...X.|XXX..",
+    "Ф": "...X...|.XXXXX.|X..X..X|X..X..X|X..X..X|.XXXXX.|...X...",
+    "Ц": "X...X.|X...X.|X...X.|X...X.|X...X.|XXXXXX|.....X",
+    "Ч": "X...X|X...X|X...X|.XXXX|....X|....X|....X",
+    "Ш": "X.X.X|X.X.X|X.X.X|X.X.X|X.X.X|X.X.X|XXXXX",
+    "Щ": "X.X.X.|X.X.X.|X.X.X.|X.X.X.|X.X.X.|XXXXXX|.....X",
+    "Ъ": "XX....|.X....|.X....|.XXXX.|.X...X|.X...X|.XXXX.",
+    "Ы": "X....X|X....X|X....X|XXX..X|X..X.X|X..X.X|XXX..X",
+    "Ь": "X....|X....|X....|XXXX.|X...X|X...X|XXXX.",
+    "Э": ".XXX.|X...X|....X|..XXX|....X|X...X|.XXX.",
+    "Ю": "X...XX.|X..X..X|X..X..X|XXXX..X|X..X..X|X..X..X|X...XX.",
+    "Я": ".XXXX|X...X|X...X|.XXXX|..X.X|.X..X|X...X",
+})
 GLYPHS = {char: rows.split("|") for char, rows in GLYPHS.items()}
 
 # A sperm whale facing right: blunt head, thin lower jaw, low hump, flukes.
@@ -190,6 +218,16 @@ def load():
             sys.exit(f"{stage['name']}: level must be a whole number from 0 to {CHECKS}.")
     if data["frontier"] not in [stage["name"] for stage in stages]:
         sys.exit("frontier must name one of the stages.")
+    if RUSSIAN.is_file():
+        ru = json.loads(RUSSIAN.read_text(encoding="utf-8"))
+        data["ru"] = ru
+        for field in ("title", "subtitle", "goal", "frontier_note"):
+            data[field] = ru[field]
+        data["frontier"] = ru["stages"][data["frontier"]]["name"]
+        for stage in stages:
+            translated = ru["stages"][stage["name"]]
+            for field in ("name", "goal", "note", "status"):
+                stage[field] = translated[field]
     rows = sum(line.startswith("| [") for line in FAILED.read_text(encoding="utf-8").splitlines())
     for stage in stages:
         for field in ("note", "status"):
@@ -252,12 +290,16 @@ def draw(data):
         canvas.box(clicks_x + offset, 15, 1, 11, HERE_COLOR)
 
     title_x = clicks_x + 32
+    if text_width(data["title"], 2) > right - text_width(f"{data['percent']}%", 4) - title_x - 4:
+        sys.exit("The title overlaps the percentage.")
     canvas.text(title_x, 11, data["title"], TEXT, size=2)
     canvas.text(title_x, 31, data["subtitle"], LIT)
 
     percent = f"{data['percent']}%"
     canvas.text(right - text_width(percent, 4), 8, percent, HERE_COLOR, size=4)
     tally = f"{data['passed']} OF {data['total']} CHECKS"
+    if "ru" in data:
+        tally = data["ru"]["tally"].format(**data)
     canvas.text(right - text_width(tally), 41, tally, QUIET)
 
     # The bar: one region per stage, one cell per check.
@@ -320,6 +362,8 @@ def draw(data):
     rule_y = row_y + len(stages) * pitch + 1
     canvas.box(left, rule_y, right - left, 1, FRAME)
     key = "EACH STAGE NEEDS 4 CHECKS: " + ", ".join(check["name"].upper() for check in data["checks"])
+    if "ru" in data:
+        key = data["ru"]["key"]
     fits(key, right - left, "The key")
     canvas.text(left, rule_y + 6, key, QUIET)
     fits(data["goal"], right - left, "goal")
@@ -352,6 +396,10 @@ def cover_block(data):
     alt = (f"Pixel-art progress bar with a sperm whale. Whale to human translation stands at "
            f"{data['percent']} percent: {data['passed']} of {data['total']} evidence checks passed. "
            f"Stages: {names}.")
+    if "ru" in data:
+        names = ", ".join(f"{s['name'].lower()} {s['level']} из {CHECKS}" for s in stages)
+        alt = (f"Кашалот и шкала прогресса исследования. Пройдено {data['passed']} из "
+               f"{data['total']} проверок ({data['percent']}%). По этапам — {names}.")
     return "\n".join([
         '<p align="center">',
         f'  <img src="assets/{PNG.name}" width="876" alt="{alt}">',
@@ -369,9 +417,26 @@ def table_block(data):
         "| Stage | What it takes | Checks | Where it stands |",
         "| --- | --- | :---: | --- |",
     ]
+    if "ru" in data:
+        lines[1] = (f"<summary><strong>Насколько мы близки к переводу?</strong> "
+                    f"Пройдено {data['passed']} из {data['total']} проверок ({data['percent']}%).</summary>")
+        lines[3] = "| Этап | Задача | Пройдено | Что известно |"
     for index, stage in enumerate(stages):
         lines.append(f"| {index + 1} · {stage['name'].capitalize()} | {stage['goal']} | "
                      f"{stage['level']} / {CHECKS} | {stage['status']} |")
+    if "ru" in data:
+        lines += ["", "На каждом этапе последовательно проходят четыре проверки.", ""]
+        for index, check in enumerate(data["checks"], 1):
+            lines.append(f"{index}. {data['ru']['checks'][check['name']]}")
+        lines += [
+            "",
+            "Когда все семь этапов пройдут все проверки, мы сможем понимать, о чём говорят киты. "
+            "Тогда шкала покажет 100%. Она строится по [данным проекта](assets/progress.json). "
+            "[Правила проекта](AGENTS.md#the-translation-progress-bar) определяют, когда меняется оценка.",
+            "",
+            "</details>",
+        ]
+        return "\n".join(lines)
     checks = ", ".join(f"**{check['name']}** ({check['meaning']})" for check in data["checks"])
     lines += [
         "",
