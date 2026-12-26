@@ -4,6 +4,8 @@
 · [Findings](../../theories/current/clock-free-ray.md)
 · [Plan](plan.md) · [Proof](envelope.md) · [Independent check](audit.md)
 
+[Post hoc check of shifts shared by a whole series](rigid.md) following [@antonakulov’s comment](https://github.com/DenisSergeevitch/whales2human/pull/3437#issuecomment-8102150637). All four speed bounds were reproduced on the same retained marks. The original prediction and the 0.5 ms result stand.
+
 ## Inputs and credit
 
 Place the two unchanged files in an external directory D. The
