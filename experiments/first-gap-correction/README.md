@@ -27,6 +27,20 @@ The [T-936 scorer](../motion_transfer_test.py) prints four differences against i
 
 On alternate tags T-921 has .098012 for history against .100414 with the cue. The latter still beats substitution by .002820 and the training median by .037016. T-936 has .097918 for unordered history and .098312 with the first position. The standardized first-gap slopes stay positive (+.057781 and +.063745). Each comparison with its own history improves on just two of six dates. Five dates overlap the original panel. Leaving out any one scored date with predictions fixed, T-921 still loses to history (−.004155 to −.000224) and T-936 still loses to the third gap (−.003039 to −.000729). The T-936 comparison to unordered history can reverse (−.001722 to +.001059). The 95% fixed-date resampling intervals for all three comparisons include zero.
 
+## Further changes in the original outputs
+
+**Post hoc review of the other T-921 measures.** T-2669 recorded the first-gap comparison. Applying the [full rule](../motion-context-plan.md) to the other outputs of the same commands reveals two more changes under whole posture. The entries below are equal-date MAE gains.
+
+| Measure | Original vs history | vs substitution | vs median | Alternate vs history | vs substitution | vs median |
+|---|---:|---:|---:|---:|---:|---:|
+| Return | +.000061 | +.000066 | +.024722 | +.000556 | +.014612 | +.029273 |
+| Cross | +.000185 | +.000181 | +.001952 | +.001742 | +.000466 | +.025091 |
+| Revisit | +.000837 | −.003204 | +.014478 | −.008282 | +.003121 | +.076507 |
+
+**Return and Cross fall in the open category under whole posture.** Both beat all three controls on both full panels with positive slopes. Neither clears 1% on original tags. Both lose to history there after keeping one opening per P. Revisit stays retired. The two changes are fragile. Excluding windows crossing a correction edge removes two original windows. Return then loses to original history by .000116 and Cross loses to alternate substitution by .000228. Both are retired under that sensitivity.
+
+**A counterexample to a uniform worsening.** In the original T-936 scorer with whole posture the first gap beats unordered history on both omitted May dates (+.005015 and +.000421). Keeping one opening per P again gives a loss on 13 May (−.000154). Those 12 full windows on two dates remain below the support requirement. These additional checks use the published programs and their separate feature and fitting checks, with shared selection.
+
 ## Post hoc check on training and test inputs
 
 [Local plan](context-plan.md) after seeing the whole-posture results, before computing the partial replacements. The training observations come only from original tags, always excluding the entire test date. For the same 46 alternate windows change only the training posture and refit, or keep training fixed and change only the test posture. Keep all 137 original windows and the original sample keys.
@@ -66,6 +80,8 @@ do
   python3 -I experiments/posture-audit/turned.py "$m" experiments/motion_transfer_test.py "$D" "$D/S01/sperm-whale-dialogues.csv" > "$OUT/936-$m.out"
 done
 python3 -I "$HERE/recount.py" . "$D" --against "$OUT"
+python3 -I experiments/posture-audit/turned.py whole experiments/motion_context_check.py "$D"
+python3 -I experiments/posture-audit/turned.py whole experiments/motion_transfer_test_check.py "$D" "$D/S01/sperm-whale-dialogues.csv"
 ```
 
 All 90 panel-date-mode keys and counts matched, with 13 printed fields per key (five from T-921 and eight from T-936). The largest absolute difference from the ten-decimal outputs was below 5 × 10⁻¹¹. These 1,170 entries include repeated quantities. Agreement checks arithmetic on shared data and fitted rotations.

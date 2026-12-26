@@ -39,7 +39,7 @@ def angles(sensor, ticks, stays):
     crossed = False
     for start, stop, matrix in stays:
         j = (ticks >= start) & (ticks < stop)
-        crossed |= start in ticks or stop in ticks
+        crossed |= any(0 < edge < len(sensor["A"]) and edge in ticks for edge in (start, stop))
         if not j.any():
             continue
         a, b, c = matrix @ sensor["A"][ticks[j]].T
@@ -190,11 +190,30 @@ def reference(logs, mode):
     return known
 
 
+def additional_outputs(logs, mode):
+    """Apply T-921's full-panel retirement gate to all four published outputs."""
+    scores = {}
+    for line in (logs/f"921-{mode}.out").read_text().splitlines():
+        r = line.split()
+        if r[:2] == ["mean", "all"]:
+            panel, measure = r[2:4]
+            if int(r[4]) < 30 or int(r[5]) < 5:
+                raise ValueError("unsupported panel")
+            cue, history, median, donor, slope = map(float, r[-5:])
+            scores[measure, panel] = (history-cue, donor-cue, median-cue, slope)
+    for key in ("radius", "return", "cross", "revisit"):
+        screen = [scores[key, panel] for panel in ("original", "alternate")]
+        outcome = "retire" if min(map(min, screen)) <= 0 else "survives retirement gate"
+        print("T-921 scorer", mode, key, outcome,
+              "history, donor, median gains and slope per panel",
+              *(f"{z:+.9f}" for row in screen for z in row))
+
+
 def main(root, source, logs):
     data = samples(root/"experiments", source)
     print("date mode panel day n old_history old_first unordered first second third",
           "ensemble first_slope old_median old_substitution old_slope")
-    print("mean gains mode panel n dates T-921(history substitution median)",
+    print("columns gains mode panel n dates T-921(history substitution median)",
           "T-936(unordered second third ensemble)")
     for mode in MODES:
         if mode != "whole+cut" and [r[:4] for r in data[mode]] != [r[:4] for r in data["raw"]]:
@@ -215,6 +234,7 @@ def main(root, source, logs):
             if ref:
                 raise ValueError("unmatched published rows")
             print("checked", mode, len(differences), "max error", max(differences))
+            additional_outputs(logs, mode)
         for panel, vals in groups.items():
             n, metrics = zip(*vals)
             avg = np.mean(metrics, axis=0)
