@@ -56,6 +56,16 @@ decisions. Rates used for this power bound never tune the test.
 | Positive 1/9 rival | 3,726 | 931,115 | 11,173,380 |
 | Asymmetric | 8,235 | 926,484 | 11,117,808 |
 
+For scale, the smallest budget here is 1,609 independent repetitions
+of 2 + 2 + 4 + 4 marks, or **19,308 marks**. Even the entire
+[DominicaCodas.csv table in S01](../../SOURCES.md#s01-dominica-dialogues)
+has only 8,719 rows (Sharma et al., Project CETI and the Dominica
+Sperm Whale Project). Rows from an exchange do not supply independent
+repetitions. This comparison uses the published row count only, as
+[suggested in review](https://github.com/DenisSergeevitch/whales2human/pull/4092#pullrequestreview-6529821968).
+It places this particular guarantee beyond that table. A different
+decision rule or a tighter bound might need fewer marks.
+
 These are sufficient budgets from exact rational expectations over
 the possible count rows. They can be very conservative. A weak signal
 can defeat the finite grid entirely. The clean test assumes correct
