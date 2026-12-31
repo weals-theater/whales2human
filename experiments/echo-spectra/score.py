@@ -63,7 +63,9 @@ def spectra(y, pos):
     power = abs(np.fft.rfft(shape, 2048))**2
     bands = np.stack([power[:, a:b].sum(axis=1) for a, b in zip(BINS, BINS[1:])], axis=1)
     features = np.log(np.maximum(bands, 1e-30))
+    flat = np.ptp(features, axis=1) == 0
     features -= features.mean(axis=1, keepdims=True)
+    features[flat] = 0.
     lengths = np.linalg.norm(features, axis=1)
     return features / np.where(lengths, lengths, 1.)[:, None]
 
@@ -106,6 +108,7 @@ def vote(x, train, test):
 
 
 def checks():
+    need(not spectra(np.zeros(9000), np.array([3400])).any(), "Constant bands")
     t = np.r_[np.arange(6), np.arange(10, 16)]
     db = np.full(12, 20.)
     lab = np.tile([1, 2], 6)

@@ -4,12 +4,17 @@ T-5220 · [#5220](https://github.com/DenisSergeevitch/whales2human/pull/5220) ·
 
 Performed by: @weals-theater (with OpenAI Codex)
 
-**The spectrum picked the correct order in 61.92% of pairs on one
-panel of dates and 57.44% on a second. Neither met the planned 65%.**
+**Mean within-encounter ordering accuracy was 61.92% on one panel
+of dates and 57.44% on a second. Neither met the planned 65%.**
 Both estimates average twelve encounter scores. The answer concerns
 which of two *delay bands* had a later local maximum. No label identifies
 a whale. [Counts for the first panel](first.txt) · [older panel](older.txt)
 · [all scores as fractions](second.txt) · [repeat-arrival checks](veto.txt).
+
+**[Supplement on all 40 dates](peak.md).** A peak-centred window gave
+56.61% on the 16 remaining dates. Later and earlier probe controls gave
+similar scores on common support. The apparent discrimination is
+not consistently specific to the selected paths.
 
 ## Follow the same lines back to the sound
 
@@ -34,7 +39,9 @@ within 6 dB of initial level. Learn the **mean difference of their
 spectra** in the first half of the overlap. On each second-half pair,
 try to order the two by projection onto that difference. One second
 on each side of the midpoint is excluded. The initial feature uses
-only about 10 ms around the peak. The later probes label it. Full-window
+a taper from about −1 to +9 ms, strongest near +4 ms. Another detected
+peak can fall near the maximum. Each excerpt has its own template. The
+procedure transfers across dates, not a fitted signature. Full-window
 line selection, background estimates and pair eligibility use future
 sound. This cannot be used as an online forecast.
 
@@ -165,6 +172,13 @@ Columns early and late always follow clock order, including the
 reversed analysis. The shifted-label control is **decoy** in that file,
 **shift** in first.txt and older.txt. In veto.txt and the independent
 removal analysis, **shift** denotes a shifted exclusion instead.
+
+In this supplement, score.py explicitly assigns constant log bands a
+zero vector. Rounding the mean could otherwise normalize a tiny constant
+residual to unit length on silent input. No flat vectors among the
+34,970 original peak and earlier spectra. The four output files stay
+unchanged. Run check_ranges.py first for the public pins. score.py
+alone compares each clip to its local metadata.
 
 [Source manifest](ranges.csv) records zero-based half-open byte
 and sample ranges, object generations and SHA-256 before and after
